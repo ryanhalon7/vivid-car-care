@@ -139,6 +139,11 @@ ul, ol { list-style: none; padding: 0; }
   .link:hover { background-size: 0% 1.5px; background-position: 100% calc(50% + 0.85em); }
 }
 
+/* --- Browser surfaces --- */
+::selection { background: var(--color-ink); color: var(--color-on-accent); }
+html { scrollbar-color: var(--color-border-strong) var(--color-bg); accent-color: var(--color-ink); }
+input, textarea, select { caret-color: var(--color-ink); }
+
 /* --- Focus --- */
 :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; border-radius: 2px; }
 
