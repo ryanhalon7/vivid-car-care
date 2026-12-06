@@ -8,6 +8,31 @@
   to = "/homepage.html"
   status = 200
 
+# Superseded v1 mockup stays in the repo for reference but is not published.
+[[redirects]]
+  from = "/homepage-v1.html"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/assets/base-v1.css"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/assets/sections-v1.css"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/assets/theme-v1.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
 # Preview only: keep it out of search engines.
 [[headers]]
   for = "/*"
