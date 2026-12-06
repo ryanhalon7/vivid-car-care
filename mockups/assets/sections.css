@@ -7,7 +7,8 @@
 
 /* ---------- section-announcement-bar.css (marquee ticker) ---------- */
 /* Constant motion → linear. Two identical groups; the track moves by exactly one group, so the loop has no seam. */
-.announcement-bar { position: relative; display: flex; align-items: center; height: 40px; background: var(--color-ink); color: var(--color-on-accent); overflow: hidden; }
+/* The bar stays pinned while the nav scrolls away with the page */
+.announcement-bar { position: sticky; top: 0; z-index: 55; display: flex; align-items: center; height: 40px; background: var(--color-bg); color: var(--color-ink); border-bottom: 1px solid var(--color-border); overflow: hidden; }
 .marquee { flex: 1; min-width: 0; overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
           mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
@@ -21,7 +22,7 @@
 .announcement-bar:hover .marquee__track,
 .announcement-bar:focus-within .marquee__track,
 .announcement-bar.is-paused .marquee__track { animation-play-state: paused; }
-.marquee__toggle { flex: none; display: grid; place-items: center; width: 44px; height: 40px; color: var(--color-on-accent); border-left: 1px solid rgb(0 0 0 / 0.12); transition: transform var(--dur-press) var(--ease-out); }
+.marquee__toggle { flex: none; display: grid; place-items: center; width: 44px; height: 40px; color: var(--color-ink); border-left: 1px solid var(--color-border); transition: transform var(--dur-press) var(--ease-out); }
 .marquee__toggle:active { transform: scale(0.9); }
 .marquee__toggle svg { width: 14px; height: 14px; }
 .marquee__toggle .icon-play, .announcement-bar.is-paused .marquee__toggle .icon-pause { display: none; }
@@ -36,12 +37,18 @@
 }
 
 /* ---------- section-header.css ---------- */
+/* Sticks just under the pinned bar. theme.js hides it on scroll down (slides up behind the bar)
+   and brings it back on scroll up. Slower in than out, so returning feels deliberate. */
 .header-wrapper {
-  position: sticky; top: 0; z-index: 50;
-  background: color-mix(in srgb, var(--color-bg) 90%, transparent);
-  backdrop-filter: saturate(140%) blur(14px);
-  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  position: sticky; top: 40px; z-index: 50;
+  background: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
+  transition: transform 320ms var(--ease-out);
+}
+.header-wrapper.is-hidden { transform: translateY(-100%); transition-duration: 220ms; }
+@media (prefers-reduced-motion: reduce) {
+  .header-wrapper { transition: opacity 200ms ease; }
+  .header-wrapper.is-hidden { transform: translateY(-100%); opacity: 0; transition: opacity 150ms ease, transform 0s linear 150ms; }
 }
 .header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 40px; height: var(--header-h); }
 .header__logo { display: flex; flex-direction: column; line-height: 1; color: var(--color-ink); }
@@ -230,6 +237,9 @@
   .tile:hover .tile__arrow { transform: none; opacity: 1; }
 }
 @media (hover: none) { .tile__arrow { opacity: 1; transform: none; } }
+/* Press feedback (mainly for touch, where there is no hover state to confirm the tap) */
+.tile { transition: transform var(--dur-press) var(--ease-out); }
+.tile:active { transform: scale(0.98); }
 
 /* ---------- section-product-tabs.css (tabbed rails) ---------- */
 .tabs-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
@@ -282,6 +292,8 @@
 .product-card__meta { font-size: 14px; color: var(--color-muted); }
 .product-card__footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 16px; }
 .product-card__footer .button { z-index: 1; }
+/* Press feedback; skipped while the add-to-cart button is the thing being pressed */
+.product-card:active:not(:has(.button:active)) { transform: scale(0.98); transition-duration: var(--dur-press); }
 
 /* Add-to-cart morph: the label crossfades with a touch of blur so it reads as one control changing state */
 .atc { min-width: 124px; overflow: hidden; }
@@ -351,7 +363,8 @@
 
 /* ---------- section-gallery.css ("in the driveway") ---------- */
 .gallery { display: grid; grid-template-columns: 1.4fr 1fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 12px; height: clamp(520px, 52vw, 720px); }
-.gallery a { position: relative; border-radius: var(--radius); overflow: hidden; display: block; }
+.gallery a { position: relative; border-radius: var(--radius); overflow: hidden; display: block; transition: transform var(--dur-press) var(--ease-out); }
+.gallery a:active { transform: scale(0.98); }
 .gallery a:first-child, .gallery a:nth-child(2) { grid-row: 1 / 3; }
 .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
 .gallery a::after { content: ''; position: absolute; inset: 0; background: rgb(10 10 10 / 0); transition: background-color 200ms ease; }
@@ -383,8 +396,18 @@
 }
 .newsletter__row input::placeholder { color: var(--color-muted); }
 .newsletter__row input:focus { outline: none; border-color: var(--color-ink); }
+.newsletter__row input[aria-invalid="true"] { border-color: #FF8A8A; }
+.newsletter__row input.is-shaking { animation: shake 280ms var(--ease-out); }
+@keyframes shake { 20% { transform: translateX(-4px); } 45% { transform: translateX(4px); } 70% { transform: translateX(-2px); } }
 .newsletter__msg { font-size: 14px; color: var(--color-muted); min-height: 1.5em; }
 .newsletter__msg.is-error { color: #FF8A8A; }
+.newsletter__msg.is-shown { animation: msg-in 200ms var(--ease-out); }
+@keyframes msg-in { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .tile:active, .gallery a:active, .product-card:active:not(:has(.button:active)) { transform: none; }
+  .newsletter__row input.is-shaking { animation: none; }
+  .newsletter__msg.is-shown { animation: fade 200ms ease; }
+}
 
 /* ---------- section-footer.css ---------- */
 .footer { border-top: 1px solid var(--color-border); padding-block: 64px 32px; }
@@ -462,7 +485,7 @@
 
   .hero { height: calc(100svh - var(--header-h) - 40px); min-height: 600px; max-height: 820px; }
   .hero__slide { align-items: end; padding-bottom: 96px; }
-  .hero__media::after { background: linear-gradient(0deg, rgb(10 10 10 / 0.96) 0%, rgb(10 10 10 / 0.78) 40%, rgb(10 10 10 / 0.1) 72%); }
+  .hero__media::after { background: linear-gradient(0deg, rgb(10 10 10 / 0.97) 0%, rgb(10 10 10 / 0.9) 45%, rgb(10 10 10 / 0.8) 70%, rgb(10 10 10 / 0.45) 88%, rgb(10 10 10 / 0.15) 100%); }
   .hero__controls { bottom: 20px; }
 
   .tiles { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 40%; overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: var(--gutter); margin-inline: calc(var(--gutter) * -1); scroll-padding-inline: var(--gutter); scrollbar-width: none; }
@@ -485,6 +508,7 @@
   .footer__grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 599px) {
+  .hero__note { display: none; }
   .hero__actions { width: 100%; }
   .hero__actions .button { flex: 1 1 100%; }
   .hero__count { display: none; }

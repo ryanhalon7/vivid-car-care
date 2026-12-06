@@ -69,6 +69,24 @@ const money = (n) => '$' + n.toFixed(2);
   });
 })();
 
+/* ---------- Header: hides on scroll down, returns on scroll up (announcement bar stays pinned) ---------- */
+(() => {
+  const wrap = document.querySelector('.header-wrapper');
+  if (!wrap) return;
+  let lastY = scrollY, ticking = false;
+  const update = () => {
+    ticking = false;
+    const y = scrollY, dy = y - lastY;
+    if (Math.abs(dy) < 6) return;                       // ignore jitter and tiny trackpad nudges
+    const pastHeader = y > wrap.offsetHeight + 40;
+    const menuOpen = wrap.querySelector('.header__nav-item.is-open');
+    wrap.classList.toggle('is-hidden', dy > 0 && pastHeader && !menuOpen);
+    lastY = y;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  wrap.addEventListener('focusin', () => wrap.classList.remove('is-hidden'));  // keyboard users never tab into a hidden nav
+})();
+
 /* ---------- Drawers (menu + cart) ---------- */
 const drawers = (() => {
   let lastFocus;
@@ -338,20 +356,38 @@ document.querySelectorAll('[data-swatches]').forEach((group) => {
   steps.forEach((s) => io.observe(s));
 })();
 
+/* ---------- Scroll reveal: each [data-reveal] container enters once as it scrolls in ---------- */
+(() => {
+  const groups = document.querySelectorAll('[data-reveal]');
+  groups.forEach((g) => [...g.children].forEach((c, i) => c.style.setProperty('--i', Math.min(i, 5))));
+  if (!('IntersectionObserver' in window)) { groups.forEach((g) => g.classList.add('is-revealed')); return; }
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting) { en.target.classList.add('is-revealed'); io.unobserve(en.target); }
+  }), { threshold: 0, rootMargin: '0px 0px -80px 0px' });
+  groups.forEach((g) => io.observe(g));
+})();
+
 /* ---------- Newsletter: inline validation ---------- */
 (() => {
   const form = document.querySelector('.newsletter__form');
   if (!form) return;
   const input = form.querySelector('input[type="email"]');
   const msg = form.querySelector('.newsletter__msg');
+  const replay = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+  const say = (text) => { msg.textContent = text; replay(msg, 'is-shown'); };
+  input.addEventListener('animationend', () => input.classList.remove('is-shaking'));
+  input.addEventListener('input', () => {
+    if (input.hasAttribute('aria-invalid') && input.checkValidity()) { input.removeAttribute('aria-invalid'); msg.classList.remove('is-error'); msg.textContent = ''; }
+  });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!input.checkValidity()) {
-      msg.textContent = 'Enter an email address like name@domain.com.';
       msg.classList.add('is-error'); input.setAttribute('aria-invalid', 'true'); input.focus();
+      say('Enter an email address like name@domain.com.');
+      replay(input, 'is-shaking');
       return;
     }
     input.removeAttribute('aria-invalid'); msg.classList.remove('is-error');
-    msg.textContent = 'Mockup only: in the Shopify theme this posts to the customer form.';
+    say('Mockup only: in the Shopify theme this posts to the customer form.');
   });
 })();

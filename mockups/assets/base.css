@@ -57,7 +57,7 @@
 /* --- Reset --- */
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 16px); }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 56px; /* pinned announcement bar (40px) + breathing room; the nav hides on the way down */ }
 body {
   background: var(--color-bg);
   color: var(--color-body);
@@ -173,10 +173,23 @@ ul, ol { list-style: none; padding: 0; }
 [data-enter] > *:nth-child(3) { animation-delay: 200ms; }
 [data-enter] > *:nth-child(4) { animation-delay: 250ms; }
 
+/* --- Scroll reveal (once per container, below the fold). theme.js adds .is-revealed and sets --i.
+   Children rise 12px and fade in, 50ms apart, capped at 5 steps. Fill mode is backwards only, so once
+   the entrance ends nothing lingers to fight hover/press transforms. Hidden only when JS runs. --- */
+@keyframes reveal-rise { from { transform: translateY(12px); } }
+@keyframes reveal-fade { from { opacity: 0; } }
+.js [data-reveal]:not(.is-revealed) > * { opacity: 0; transform: translateY(12px); }
+.js [data-reveal].is-revealed > * {
+  animation: reveal-rise 600ms var(--ease-out) backwards, reveal-fade 500ms ease backwards;
+  animation-delay: calc(var(--i, 0) * 50ms);
+}
+
 /* Reduced motion: fewer and gentler, not zero. Movement goes, opacity stays. */
 @keyframes fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   [data-enter] > * { animation: fade 300ms ease both; }
+  .js [data-reveal]:not(.is-revealed) > * { transform: none; }
+  .js [data-reveal].is-revealed > * { animation: fade 300ms ease backwards; }
   .button:active { transform: none; }
 }
 
