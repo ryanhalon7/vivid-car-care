@@ -411,7 +411,7 @@
 
 /* ---------- section-footer.css ---------- */
 .footer { border-top: 1px solid var(--color-border); padding-block: 64px 32px; }
-.footer__grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 40px; }
+.footer__grid { display: grid; grid-template-columns: 1.4fr repeat(5, 1fr); gap: 32px; }
 .footer__brand p { color: var(--color-muted); margin-top: 16px; max-width: 26em; }
 .footer__title { font-family: var(--font-heading); font-size: 18px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-ink); margin-bottom: 10px; }
 .footer__links a { display: inline-flex; align-items: center; min-height: 40px; color: var(--color-body); transition: color 150ms ease; }
@@ -472,7 +472,7 @@
   .mega-menu__inner { grid-template-columns: repeat(2, 1fr) 1.4fr; }
   .mega-menu__inner > :nth-child(3) { display: none; }
   .rail { grid-auto-columns: calc((100% - 2 * 16px) / 3.2); }
-  .footer__grid { grid-template-columns: repeat(4, 1fr); }
+  .footer__grid { grid-template-columns: repeat(5, 1fr); }
   .footer__brand { grid-column: 1 / -1; }
 }
 @media (max-width: 989px) {
