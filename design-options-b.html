@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivid Car Care: Midnight Garage Variations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: 'DM Sans', system-ui, sans-serif; background: #1a1a1c; color: #eee; padding: 40px 20px 80px; }
+  .page { max-width: 1100px; margin: 0 auto; }
+  .page > h1 { font-size: 28px; margin-bottom: 6px; }
+  .page > p { color: #aaa; margin-bottom: 32px; }
+
+  .option { border-radius: 16px; padding: 40px; margin-bottom: 32px; background: var(--bg); color: var(--ink); border: 1px solid var(--border); }
+  .option h2 { font-family: 'Barlow Condensed'; font-size: 44px; line-height: 1.05; margin-bottom: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+  .desc { font-family: 'Barlow'; max-width: 580px; color: var(--muted); margin-bottom: 28px; line-height: 1.5; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } .option { padding: 24px; } }
+  h3 { font-family: 'DM Sans'; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+
+  .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 28px; }
+  .sw { border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+  .sw i { display: block; height: 56px; }
+  .sw span { display: block; padding: 8px 10px; font-size: 12px; line-height: 1.35; }
+  .sw b { display: block; font-weight: 600; }
+
+  .specimen .h { font-family: 'Barlow Condensed'; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; font-size: 40px; line-height: 1.05; margin-bottom: 10px; }
+  .specimen .h em { font-style: normal; color: var(--accent); }
+  .specimen .b { font-family: 'Barlow'; line-height: 1.55; color: var(--body); margin-bottom: 8px; }
+  .specimen .m { font-size: 12px; color: var(--muted); }
+
+  .btn { display: inline-block; font-family: 'Barlow'; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; font-size: 14px; padding: 14px 24px; border-radius: 4px; background: var(--accent); color: var(--on-accent); text-decoration: none; margin-right: 10px; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; max-width: 260px; }
+  .card .img { height: 150px; background: var(--img); display: grid; place-items: center; font-size: 12px; color: var(--muted); position: relative; }
+  .card .badge { position: absolute; top: 10px; left: 10px; background: var(--badge); color: var(--on-badge); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 8px; border-radius: 2px; }
+  .card .bd { padding: 14px; font-family: 'Barlow'; }
+  .card .name { font-weight: 600; margin-bottom: 4px; }
+  .card .price { color: var(--body); margin-bottom: 12px; font-size: 15px; }
+  .card .price s { color: var(--muted); margin-left: 6px; }
+  .card .btn { display: block; text-align: center; margin: 0; padding: 11px; font-size: 13px; }
+
+  .usp { display: flex; gap: 16px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); font-family: 'Barlow'; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+  .usp b { color: var(--accent); font-weight: 600; }
+
+  /* B1: original */
+  .b1 { --bg:#0B0C0E; --ink:#F2F3F5; --body:#D6D8DC; --muted:#9A9FA8; --surface:#15171A; --border:#2A2D32; --accent:#C6FF3D; --on-accent:#0B0C0E; --img:#1E2126; --badge:#C6FF3D; --on-badge:#0B0C0E; }
+  /* B2: monotone */
+  .b2 { --bg:#0A0A0A; --ink:#FFFFFF; --body:#D4D4D4; --muted:#999999; --surface:#141414; --border:#2B2B2B; --accent:#FFFFFF; --on-accent:#0A0A0A; --img:#1C1C1C; --badge:#FFFFFF; --on-badge:#0A0A0A; }
+  /* B3: carbon + emerald */
+  .b3 { --bg:#0E1110; --ink:#F1F5F3; --body:#CFD8D4; --muted:#93A29B; --surface:#161B19; --border:#27302C; --accent:#2BE49A; --on-accent:#06130D; --img:#1D2421; --badge:#E8ECEA; --on-badge:#0E1110; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Midnight Garage: Variations</h1>
+  <p>Same type system (Barlow Condensed / Barlow), same layout. Only the color story changes. B1 is the original for comparison.</p>
+
+  <!-- B1 -->
+  <section class="option b1">
+    <h2>B1. Electric Lime</h2>
+    <p class="desc">The original. High-voltage lime on near-black. Loud, energetic, unmistakable.</p>
+    <div class="grid">
+      <div>
+        <h3>Palette</h3>
+        <div class="swatches">
+          <div class="sw"><i style="background:#0B0C0E"></i><span><b>Background</b>#0B0C0E</span></div>
+          <div class="sw"><i style="background:#15171A"></i><span><b>Surface</b>#15171A</span></div>
+          <div class="sw"><i style="background:#C6FF3D"></i><span><b>Accent / CTA</b>#C6FF3D</span></div>
+          <div class="sw"><i style="background:#F2F3F5"></i><span><b>Text</b>#F2F3F5</span></div>
+          <div class="sw"><i style="background:#9A9FA8"></i><span><b>Muted</b>#9A9FA8</span></div>
+          <div class="sw"><i style="background:#2A2D32"></i><span><b>Border</b>#2A2D32</span></div>
+        </div>
+        <div class="specimen">
+          <div class="h">Built for the <em>obsessed.</em></div>
+          <p class="b">Pro-grade car care for people who notice the details. Free shipping on orders $85+.</p>
+          <p class="m">Accent used on CTAs, key words, badges and links.</p>
+        </div>
+      </div>
+      <div>
+        <h3>Components</h3>
+        <div style="margin-bottom:20px"><a class="btn">Shop the Kit</a><a class="btn ghost">Learn more</a></div>
+        <div class="card"><div class="img"><span class="badge">Save 40%</span>Product photo</div><div class="bd"><div class="name">Full Vivid Detail Kit</div><div class="price">$89.99<s>$119.00</s></div><a class="btn">Add to cart</a></div></div>
+      </div>
+    </div>
+    <div class="usp"><span><b>✓</b> Free shipping $85+</span><span><b>✓</b> Secure checkout</span><span><b>✓</b> Pro-grade formulas</span></div>
+  </section>
+
+  <!-- B2 -->
+  <section class="option b2">
+    <h2>B2. Monotone</h2>
+    <p class="desc">No color at all. Pure black, white and graphite, so the products and photography are the only color on the page. The most refined and timeless, but relies on great imagery.</p>
+    <div class="grid">
+      <div>
+        <h3>Palette</h3>
+        <div class="swatches">
+          <div class="sw"><i style="background:#0A0A0A"></i><span><b>Background</b>#0A0A0A</span></div>
+          <div class="sw"><i style="background:#141414"></i><span><b>Surface</b>#141414</span></div>
+          <div class="sw"><i style="background:#FFFFFF"></i><span><b>Accent / CTA</b>#FFFFFF</span></div>
+          <div class="sw"><i style="background:#D4D4D4"></i><span><b>Body text</b>#D4D4D4</span></div>
+          <div class="sw"><i style="background:#999999"></i><span><b>Muted</b>#999999</span></div>
+          <div class="sw"><i style="background:#2B2B2B"></i><span><b>Border</b>#2B2B2B</span></div>
+        </div>
+        <div class="specimen">
+          <div class="h">Built for the <em>obsessed.</em></div>
+          <p class="b">Pro-grade car care for people who notice the details. Free shipping on orders $85+.</p>
+          <p class="m">CTAs are solid white with black text. Hierarchy comes from weight and size, not hue.</p>
+        </div>
+      </div>
+      <div>
+        <h3>Components</h3>
+        <div style="margin-bottom:20px"><a class="btn">Shop the Kit</a><a class="btn ghost">Learn more</a></div>
+        <div class="card"><div class="img"><span class="badge">Save 40%</span>Product photo</div><div class="bd"><div class="name">Full Vivid Detail Kit</div><div class="price">$89.99<s>$119.00</s></div><a class="btn">Add to cart</a></div></div>
+      </div>
+    </div>
+    <div class="usp"><span><b>✓</b> Free shipping $85+</span><span><b>✓</b> Secure checkout</span><span><b>✓</b> Pro-grade formulas</span></div>
+  </section>
+
+  <!-- B3 -->
+  <section class="option b3">
+    <h2>B3. Carbon &amp; Emerald</h2>
+    <p class="desc">A calmer, more premium take on the green. Warm carbon-fiber graphite with a cooler emerald-mint accent, plus silver-white badges. Less neon, more luxury.</p>
+    <div class="grid">
+      <div>
+        <h3>Palette</h3>
+        <div class="swatches">
+          <div class="sw"><i style="background:#0E1110"></i><span><b>Background</b>#0E1110</span></div>
+          <div class="sw"><i style="background:#161B19"></i><span><b>Surface</b>#161B19</span></div>
+          <div class="sw"><i style="background:#2BE49A"></i><span><b>Accent / CTA</b>#2BE49A</span></div>
+          <div class="sw"><i style="background:#F1F5F3"></i><span><b>Text</b>#F1F5F3</span></div>
+          <div class="sw"><i style="background:#E8ECEA"></i><span><b>Badge (silver)</b>#E8ECEA</span></div>
+          <div class="sw"><i style="background:#27302C"></i><span><b>Border</b>#27302C</span></div>
+        </div>
+        <div class="specimen">
+          <div class="h">Built for the <em>obsessed.</em></div>
+          <p class="b">Pro-grade car care for people who notice the details. Free shipping on orders $85+.</p>
+          <p class="m">Green is reserved for CTAs and key words. Sale badges stay silver so the green keeps its meaning.</p>
+        </div>
+      </div>
+      <div>
+        <h3>Components</h3>
+        <div style="margin-bottom:20px"><a class="btn">Shop the Kit</a><a class="btn ghost">Learn more</a></div>
+        <div class="card"><div class="img"><span class="badge">Save 40%</span>Product photo</div><div class="bd"><div class="name">Full Vivid Detail Kit</div><div class="price">$89.99<s>$119.00</s></div><a class="btn">Add to cart</a></div></div>
+      </div>
+    </div>
+    <div class="usp"><span><b>✓</b> Free shipping $85+</span><span><b>✓</b> Secure checkout</span><span><b>✓</b> Pro-grade formulas</span></div>
+  </section>
+</div>
+</body>
+</html>

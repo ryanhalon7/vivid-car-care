@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "mockups/homepage.html"
+        ],
+        "createdAt": "2026-12-06T04:49:02.846Z",
+        "reason": "User requested a marquee ticker for the announcement bar (2026-12-05). Mitigated: pauses on hover/focus, pause toggle (WCAG 2.2.2), static under reduced motion"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "mockups/homepage*.html"
+        ],
+        "createdAt": "2026-12-06T04:49:02.988Z",
+        "reason": "Claude triage: flagged elements are full-bleed bands (announcement ticker: 13px text centred in a 40px bar with 28px side padding per item; sticky header; section bands inset by .page-width gutter, min 20px); verified in 1440/390 screenshots"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "mockups/homepage.html"
+        ],
+        "createdAt": "2026-12-06T04:49:03.142Z",
+        "reason": "Claude triage: opacity-0 images are product-card hover swap photos (.product-card__media > img.alt), shown on hover"
+      }
+    ]
+  }
+}

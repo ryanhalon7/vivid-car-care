@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivid Car Care: Design Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:wght@400;500;700&family=Barlow:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: 'DM Sans', system-ui, sans-serif; background: #e9e9ea; color: #111; padding: 40px 20px 80px; }
+  .page { max-width: 1100px; margin: 0 auto; }
+  .page > h1 { font-family: 'DM Sans'; font-size: 28px; margin-bottom: 6px; }
+  .page > p { color: #555; margin-bottom: 32px; }
+
+  .option { border-radius: 16px; padding: 40px; margin-bottom: 32px; background: var(--bg); color: var(--ink); border: 1px solid var(--border); }
+  .tag { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; opacity: .75; margin-bottom: 8px; }
+  .option h2 { font-family: var(--head); font-size: 40px; line-height: 1.05; margin-bottom: 8px; font-weight: var(--hw); text-transform: var(--tt); letter-spacing: var(--ls); }
+  .desc { font-family: var(--body); max-width: 560px; opacity: .85; margin-bottom: 28px; line-height: 1.5; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } .option { padding: 24px; } }
+  h3 { font-family: 'DM Sans'; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; opacity: .75; margin-bottom: 12px; font-weight: 600; }
+
+  .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 28px; }
+  .sw { border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+  .sw i { display: block; height: 56px; }
+  .sw span { display: block; padding: 8px 10px; font-family: 'DM Sans'; font-size: 12px; line-height: 1.35; }
+  .sw b { display: block; font-weight: 600; }
+
+  .specimen .h { font-family: var(--head); font-weight: var(--hw); text-transform: var(--tt); letter-spacing: var(--ls); font-size: 34px; line-height: 1.1; margin-bottom: 10px; }
+  .specimen .b { font-family: var(--body); line-height: 1.55; opacity: .85; margin-bottom: 8px; }
+  .specimen .m { font-family: 'DM Sans'; font-size: 12px; opacity: .75; }
+
+  .btn { display: inline-block; font-family: var(--body); font-weight: 600; padding: 14px 24px; border-radius: var(--r); background: var(--accent); color: var(--on-accent); text-decoration: none; margin-right: 10px; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; max-width: 260px; }
+  .card .img { height: 150px; background: var(--img); display: grid; place-items: center; font-family: 'DM Sans'; font-size: 12px; color: var(--ink); }
+  .card .body { padding: 14px; font-family: var(--body); }
+  .card .name { font-weight: 600; margin-bottom: 4px; }
+  .card .price { opacity: .9; margin-bottom: 12px; font-size: 14px; }
+  .card .price s { opacity: .75; margin-left: 6px; }
+  .card .btn { display: block; text-align: center; margin: 0; padding: 11px; font-size: 14px; }
+  .row { display: flex; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
+
+  /* A */
+  .a { --bg:#F7F6F3; --ink:#111315; --surface:#FFFFFF; --border:#E4E2DC; --accent:#1F4DFF; --on-accent:#fff; --head:'DM Sans'; --body:'DM Sans'; --hw:700; --tt:none; --ls:-.03em; --r:10px; --img:#ECEAE4; }
+  /* B */
+  .b { --bg:#0B0C0E; --ink:#F2F3F5; --surface:#15171A; --border:#2A2D32; --accent:#C6FF3D; --on-accent:#0B0C0E; --head:'Barlow Condensed'; --body:'Barlow'; --hw:700; --tt:uppercase; --ls:.02em; --r:4px; --img:#1E2126; }
+  /* C */
+  .c { --bg:#FFFFFF; --ink:#0A1A2F; --surface:#F1F4F9; --border:#DCE3EE; --accent:#D91E42; --on-accent:#fff; --head:'Sora'; --body:'DM Sans'; --hw:700; --tt:none; --ls:-.02em; --r:14px; --img:#E1E8F3; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Vivid Car Care: Design Directions</h1>
+  <p>Three typography and color directions for the rebuild. Pick one, or mix elements. Accent contrast is not yet verified against WCAG 4.5:1.</p>
+
+  <!-- A -->
+  <section class="option a">
+    <h2>A. Showroom</h2>
+    <p class="desc">Light, editorial and gallery-like. Large photography and lots of white space. Stands apart from Blackline's dark look.</p>
+    <div class="grid">
+      <div>
+        <h3>Palette</h3>
+        <div class="swatches">
+          <div class="sw"><i style="background:#F7F6F3"></i><span><b>Background</b>#F7F6F3</span></div>
+          <div class="sw"><i style="background:#111315"></i><span><b>Ink</b>#111315</span></div>
+          <div class="sw"><i style="background:#1F4DFF"></i><span><b>Accent / CTA</b>#1F4DFF</span></div>
+          <div class="sw"><i style="background:#FFFFFF"></i><span><b>Surface</b>#FFFFFF</span></div>
+          <div class="sw"><i style="background:#E4E2DC"></i><span><b>Border</b>#E4E2DC</span></div>
+        </div>
+        <h3>Type: DM Sans / DM Sans</h3>
+        <div class="specimen">
+          <div class="h">Showroom shine, at home.</div>
+          <p class="b">Pro-grade car care for people who notice the details. Free shipping on orders $85+.</p>
+          <p class="m">Headings 700, tight tracking. Body 400/500.</p>
+        </div>
+      </div>
+      <div>
+        <h3>Components</h3>
+        <div style="margin-bottom:20px"><a class="btn">Shop the Kit</a><a class="btn ghost">Learn more</a></div>
+        <div class="card"><div class="img">Product photo</div><div class="body"><div class="name">Full Vivid Detail Kit</div><div class="price">$89.99<s>$119.00</s></div><a class="btn">Add to cart</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B -->
+  <section class="option b">
+    <h2>B. Midnight Garage</h2>
+    <p class="desc">Dark and performance-driven. Products glow against the background. Closest to Blackline, so it is the riskiest for differentiation.</p>
+    <div class="grid">
+      <div>
+        <h3>Palette</h3>
+        <div class="swatches">
+          <div class="sw"><i style="background:#0B0C0E"></i><span><b>Background</b>#0B0C0E</span></div>
+          <div class="sw"><i style="background:#15171A"></i><span><b>Surface</b>#15171A</span></div>
+          <div class="sw"><i style="background:#C6FF3D"></i><span><b>Accent / CTA</b>#C6FF3D</span></div>
+          <div class="sw"><i style="background:#F2F3F5"></i><span><b>Text</b>#F2F3F5</span></div>
+          <div class="sw"><i style="background:#2A2D32"></i><span><b>Border</b>#2A2D32</span></div>
+        </div>
+        <h3>Type: Barlow Condensed / Barlow</h3>
+        <div class="specimen">
+          <div class="h">Built for the obsessed.</div>
+          <p class="b">Pro-grade car care for people who notice the details. Free shipping on orders $85+.</p>
+          <p class="m">Headings 700 uppercase. Body Barlow 400/500. CTA text is dark on lime.</p>
+        </div>
+      </div>
+      <div>
+        <h3>Components</h3>
+        <div style="margin-bottom:20px"><a class="btn">Shop the Kit</a><a class="btn ghost">Learn more</a></div>
+        <div class="card"><div class="img">Product photo</div><div class="body"><div class="name">Full Vivid Detail Kit</div><div class="price">$89.99<s>$119.00</s></div><a class="btn">Add to cart</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C -->
+  <section class="option c">
+    <h2>C. Gloss</h2>
+    <p class="desc">Bold and color-forward, leaning into the "Vivid" name. Premium but energetic, with a recognizable brand color.</p>
+    <div class="grid">
+      <div>
+        <h3>Palette</h3>
+        <div class="swatches">
+          <div class="sw"><i style="background:#FFFFFF"></i><span><b>Background</b>#FFFFFF</span></div>
+          <div class="sw"><i style="background:#0A1A2F"></i><span><b>Deep navy</b>#0A1A2F</span></div>
+          <div class="sw"><i style="background:#D91E42"></i><span><b>Accent / CTA</b>#D91E42</span></div>
+          <div class="sw"><i style="background:#F1F4F9"></i><span><b>Soft surface</b>#F1F4F9</span></div>
+          <div class="sw"><i style="background:#DCE3EE"></i><span><b>Border</b>#DCE3EE</span></div>
+          <div class="sw"><i style="background:#00C2A8"></i><span><b>Secondary (opt.)</b>#00C2A8</span></div>
+        </div>
+        <h3>Type: Sora / DM Sans</h3>
+        <div class="specimen">
+          <div class="h">Make it Vivid.</div>
+          <p class="b">Pro-grade car care for people who notice the details. Free shipping on orders $85+.</p>
+          <p class="m">Headings Sora 600/700. Body DM Sans 400/500.</p>
+        </div>
+      </div>
+      <div>
+        <h3>Components</h3>
+        <div style="margin-bottom:20px"><a class="btn">Shop the Kit</a><a class="btn ghost">Learn more</a></div>
+        <div class="card"><div class="img">Product photo</div><div class="body"><div class="name">Full Vivid Detail Kit</div><div class="price">$89.99<s>$119.00</s></div><a class="btn">Add to cart</a></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

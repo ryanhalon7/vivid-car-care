@@ -1,0 +1,12 @@
+# Local tool caches (Chrome check profiles, fetched catalog JSON)
+.taste-skill/
+mockups/.taste-skill/
+
+# Generated screenshots (rebuild with the taste-skill shoot.mjs)
+mockups/shots/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
