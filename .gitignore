@@ -10,3 +10,9 @@ mockups/shots/
 Thumbs.db
 desktop.ini
 .vscode/
+
+# Local Netlify folder
+.netlify
+
+# Local npm installs
+node_modules/
