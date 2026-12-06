@@ -1,0 +1,15 @@
+# Client preview of the static mockups. No build step: Netlify serves the mockups folder as-is.
+[build]
+  publish = "mockups"
+
+# The root URL shows the current homepage mockup.
+[[redirects]]
+  from = "/"
+  to = "/homepage.html"
+  status = 200
+
+# Preview only: keep it out of search engines.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
