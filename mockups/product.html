@@ -390,15 +390,10 @@
           </li>
         </ul>
       </div>
-      <!-- Before/after: two image pickers. Client to supply a matched pair (same angle, same light). -->
+      <!-- Before/after: two image pickers (section settings: before_image, after_image) -->
       <div class="compare" data-before-after>
-        <div class="compare__pane compare__pane--before">
-          <span class="sample-tag compare__tag">Photo slot</span><div class="compare__slot"><b>Before</b><span>A dirty door panel or dash, shot at the same angle and light as the after photo.</span></div>
-        </div>
-        <div class="compare__pane compare__pane--after">
-          <span class="sample-tag compare__tag">Photo slot</span><div class="compare__slot"><b>After</b><span>The same surface after one pass with Overhaul.</span></div>
-        </div>
-        <span class="compare__frame" aria-hidden="true"></span>
+        <div class="compare__pane compare__pane--before"><img src="assets/img/products/door-before.webp" srcset="assets/img/products/door-before-600.webp 600w, assets/img/products/door-before.webp 1122w" sizes="(max-width: 989px) 100vw, 52vw" width="1122" height="1402" alt="Black car door panel covered in dust and grime, before cleaning" loading="lazy" decoding="async"><span class="compare__label">Before</span></div>
+        <div class="compare__pane compare__pane--after"><img src="assets/img/products/door-after.webp" srcset="assets/img/products/door-after-600.webp 600w, assets/img/products/door-after.webp 1122w" sizes="(max-width: 989px) 100vw, 52vw" width="1122" height="1402" alt="The same door panel after cleaning with Overhaul, clean and deep black" loading="lazy" decoding="async"><span class="compare__label">After</span></div>
         <span class="compare__line" aria-hidden="true"></span>
         <span class="compare__knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span>
         <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
