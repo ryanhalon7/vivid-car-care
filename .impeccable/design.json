@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T00:00:00Z",
+  "title": "Design System: Vivid Car Care",
+  "extensions": {
+    "colorMeta": {
+      "ground": { "role": "neutral", "displayName": "Bay Black", "canonical": "#0A0A0A", "cssVar": "--color-bg", "tonalRamp": ["#050505", "#0A0A0A", "#141414", "#1C1C1C", "#2B2B2B", "#3D3D3D", "#6B6B6B", "#9E9E9E"] },
+      "surface": { "role": "neutral", "displayName": "Charcoal Panel", "canonical": "#141414", "cssVar": "--color-surface", "tonalRamp": ["#0A0A0A", "#141414", "#1C1C1C", "#2B2B2B", "#3D3D3D", "#6B6B6B", "#9E9E9E", "#D4D4D4"] },
+      "surface-raised": { "role": "neutral", "displayName": "Raised Charcoal", "canonical": "#1C1C1C", "cssVar": "--color-surface-2", "tonalRamp": ["#0A0A0A", "#141414", "#1C1C1C", "#2B2B2B", "#3D3D3D", "#6B6B6B", "#9E9E9E", "#D4D4D4"] },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "#2B2B2B", "cssVar": "--color-border", "tonalRamp": ["#141414", "#1C1C1C", "#2B2B2B", "#3D3D3D", "#6B6B6B", "#9E9E9E", "#D4D4D4", "#ECECEC"] },
+      "hairline-strong": { "role": "neutral", "displayName": "Strong Hairline", "canonical": "#3D3D3D", "cssVar": "--color-border-strong", "tonalRamp": ["#141414", "#1C1C1C", "#2B2B2B", "#3D3D3D", "#6B6B6B", "#9E9E9E", "#D4D4D4", "#ECECEC"] },
+      "ink": { "role": "primary", "displayName": "Floodlight White", "canonical": "#FFFFFF", "cssVar": "--color-ink", "tonalRamp": ["#2B2B2B", "#3D3D3D", "#6B6B6B", "#9E9E9E", "#D4D4D4", "#ECECEC", "#F5F5F5", "#FFFFFF"] },
+      "body": { "role": "neutral", "displayName": "Off-White Body", "canonical": "#D4D4D4", "cssVar": "--color-body", "tonalRamp": ["#2B2B2B", "#3D3D3D", "#6B6B6B", "#9E9E9E", "#D4D4D4", "#ECECEC", "#F5F5F5", "#FFFFFF"] },
+      "muted": { "role": "neutral", "displayName": "Steel Grey", "canonical": "#9E9E9E", "cssVar": "--color-muted", "tonalRamp": ["#2B2B2B", "#3D3D3D", "#6B6B6B", "#9E9E9E", "#BDBDBD", "#D4D4D4", "#ECECEC", "#FFFFFF"] },
+      "accent": { "role": "primary", "displayName": "Floodlight White (accent)", "canonical": "#FFFFFF", "cssVar": "--color-accent", "tonalRamp": ["#2B2B2B", "#3D3D3D", "#6B6B6B", "#9E9E9E", "#D4D4D4", "#ECECEC", "#F5F5F5", "#FFFFFF"] },
+      "on-accent": { "role": "neutral", "displayName": "Bay Black (on accent)", "canonical": "#0A0A0A", "cssVar": "--color-on-accent", "tonalRamp": ["#050505", "#0A0A0A", "#141414", "#1C1C1C", "#2B2B2B", "#3D3D3D", "#6B6B6B", "#9E9E9E"] },
+      "well": { "role": "neutral", "displayName": "Light Well", "canonical": "#ECECEC", "cssVar": "--color-well", "tonalRamp": ["#6B6B6B", "#9E9E9E", "#BDBDBD", "#D4D4D4", "#E0E0E0", "#ECECEC", "#F5F5F5", "#FFFFFF"] },
+      "error": { "role": "status", "displayName": "Soft Signal Red", "canonical": "#FF8A8A", "tonalRamp": ["oklch(25% 0.06 22)", "oklch(35% 0.09 22)", "oklch(48% 0.13 22)", "oklch(60% 0.15 22)", "oklch(72% 0.14 22)", "oklch(80% 0.11 22)", "oklch(88% 0.06 22)", "oklch(95% 0.02 22)"] },
+      "scheme-b1-accent": { "role": "alternate-scheme", "displayName": "Electric Lime (B1 accent)", "canonical": "#C6FF3D", "scheme": "color-scheme-b1", "tonalRamp": ["oklch(25% 0.06 125)", "oklch(38% 0.1 125)", "oklch(52% 0.15 125)", "oklch(66% 0.2 125)", "oklch(80% 0.22 125)", "oklch(90% 0.21 125)", "oklch(94% 0.12 125)", "oklch(97% 0.05 125)"] },
+      "scheme-b1-ground": { "role": "alternate-scheme", "displayName": "Cool Near-Black (B1 ground)", "canonical": "#0B0C0E", "scheme": "color-scheme-b1", "tonalRamp": ["#0B0C0E", "#15171A", "#1E2126", "#2A2D32", "#3B3F46", "#9A9FA8", "#D6D8DC", "#F2F3F5"] },
+      "scheme-b3-accent": { "role": "alternate-scheme", "displayName": "Emerald (B3 accent)", "canonical": "#2BE49A", "scheme": "color-scheme-b3", "tonalRamp": ["oklch(22% 0.05 160)", "oklch(34% 0.08 160)", "oklch(48% 0.12 160)", "oklch(62% 0.15 160)", "oklch(78% 0.17 160)", "oklch(86% 0.13 160)", "oklch(92% 0.07 160)", "oklch(97% 0.03 160)"] },
+      "scheme-b3-ground": { "role": "alternate-scheme", "displayName": "Carbon (B3 ground)", "canonical": "#0E1110", "scheme": "color-scheme-b3", "tonalRamp": ["#0E1110", "#161B19", "#1D2421", "#27302C", "#36423D", "#93A29B", "#CFD8D4", "#F1F5F3"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Homepage hero headline only. Uppercase.", "textTransform": "uppercase", "cssClass": ".h0" },
+      "headline": { "displayName": "Headline", "purpose": "Page H1s; collection and PDP H1s cap at 64px. Uppercase.", "textTransform": "uppercase", "cssClass": ".h1" },
+      "headline-sm": { "displayName": "Headline Small", "purpose": "Section headings. Uppercase.", "textTransform": "uppercase", "cssClass": ".h2" },
+      "title": { "displayName": "Title", "purpose": "Card, tile and step headings. Uppercase.", "textTransform": "uppercase", "cssClass": ".h3" },
+      "card-title": { "displayName": "Card Title", "purpose": "Product card names; 22px in the collection grid, 19px on phones. Uppercase.", "textTransform": "uppercase" },
+      "lede": { "displayName": "Lede", "purpose": "Section intros, max 34em." },
+      "body": { "displayName": "Body", "purpose": "Running copy; 16px below 750px." },
+      "label": { "displayName": "Label", "purpose": "Nav, ticker, text links, counts. Uppercase.", "textTransform": "uppercase" },
+      "button": { "displayName": "Button", "purpose": "Button labels; 13px on small buttons. Uppercase.", "textTransform": "uppercase" },
+      "badge": { "displayName": "Badge", "purpose": "Badges, sample tags, image captions. Uppercase.", "textTransform": "uppercase" }
+    },
+    "shadows": [
+      { "name": "float-over-image", "value": "0 6px 20px rgb(0 0 0 / 0.45)", "purpose": "Before/after drag knob floating over photography." },
+      { "name": "hotspot-pin", "value": "0 4px 14px rgb(0 0 0 / 0.28)", "purpose": "Hotspot buttons on the light well." },
+      { "name": "hotspot-card", "value": "0 12px 32px rgb(0 0 0 / 0.3)", "purpose": "Info card opened from a hotspot." },
+      { "name": "inset-ring", "value": "inset 0 0 0 1px var(--color-border-strong)", "purpose": "Border substitute on outline badges and thumbnails; 2px white for the current thumbnail, 1px white added to selected tiles and swatches." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Entering and responding: presses, reveals, menus, hover zooms." },
+      { "name": "ease-in-out", "value": "cubic-bezier(0.77, 0, 0.175, 1)", "purpose": "On-screen movement, e.g. the hero clip-path wipe." },
+      { "name": "ease-drawer", "value": "cubic-bezier(0.32, 0.72, 0, 1)", "purpose": "Drawers, sheets and the sticky add-to-cart bar." },
+      { "name": "dur-press", "value": "160ms", "purpose": "Press scale feedback (0.94 to 0.98)." },
+      { "name": "dur-ui", "value": "200ms", "purpose": "State changes: arrows, underlines, morphs." },
+      { "name": "dur-drawer", "value": "420ms", "purpose": "Drawer enter; exit is 280ms." },
+      { "name": "hover-gate", "value": "@media (hover: hover) and (pointer: fine)", "purpose": "Every hover effect lives inside this query; touch gets press states instead." },
+      { "name": "reduced-motion", "value": "@media (prefers-reduced-motion: reduce)", "purpose": "Movement removed, opacity fades kept (fade 200 to 300ms); ticker stops on one centred message; drawers fade." },
+      { "name": "hero-entrance", "value": "enter 700ms ease-out, delays 60/140/200/250ms", "purpose": "One load entrance with non-uniform stagger." },
+      { "name": "scroll-reveal", "value": "rise 12px 600ms + fade 500ms, 50ms apart, capped at 5", "purpose": "Once per below-the-fold container; backwards fill so nothing fights hover transforms." },
+      { "name": "grid-update", "value": "opacity 0 in 90ms, back in 180ms", "purpose": "Filtered collection grid fades and settles as one; no per-card stagger." }
+    ],
+    "breakpoints": [
+      { "name": "phone-sm", "value": "599px", "note": "max-width" },
+      { "name": "phone", "value": "749px", "note": "max-width; body drops to 16px, 2-column product grid" },
+      { "name": "tablet", "value": "989px", "note": "max-width; mobile nav drawer, 3-column grid, two-column sections stack" },
+      { "name": "laptop", "value": "1180px", "note": "max-width; tighter nav, tile strips become snap rows" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "White solid call to action; empties to an outline on hover, scales on press.",
+      "html": "<button class=\"ds-btn\">Add to cart <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 28px; font-family: 'Barlow', system-ui, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; border-radius: 4px; background: var(--color-accent, #FFFFFF); color: var(--color-on-accent, #0A0A0A); border: 1.5px solid var(--color-accent, #FFFFFF); cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms ease, color 200ms ease, border-color 200ms ease; } .ds-btn svg { width: 16px; height: 16px; transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 2px solid var(--color-ink, #FFFFFF); outline-offset: 3px; } @media (hover: hover) and (pointer: fine) { .ds-btn:hover { background: transparent; color: var(--color-ink, #FFFFFF); border-color: var(--color-ink, #FFFFFF); } .ds-btn:hover svg { transform: translateX(3px); } }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outline button that fills white on hover.",
+      "html": "<button class=\"ds-btn-secondary\">Shop all</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; font-family: 'Barlow', system-ui, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 4px; background: transparent; color: var(--color-ink, #FFFFFF); border: 1.5px solid var(--color-border-strong, #3D3D3D); cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms ease, color 200ms ease, border-color 200ms ease; } .ds-btn-secondary:active { transform: scale(0.97); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-ink, #FFFFFF); outline-offset: 3px; } @media (hover: hover) and (pointer: fine) { .ds-btn-secondary:hover { background: var(--color-ink, #FFFFFF); color: var(--color-on-accent, #0A0A0A); border-color: var(--color-ink, #FFFFFF); } }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Pill toggle with a count; white fill when pressed.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Paint <span class=\"ds-chip__count\">9</span></button><button class=\"ds-chip\" aria-pressed=\"false\">Interior <span class=\"ds-chip__count\">6</span></button></div>",
+      "css": ".ds-chips { display: flex; gap: 8px; } .ds-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 15px; border-radius: 999px; border: 1px solid var(--color-border-strong, #3D3D3D); background: transparent; color: var(--color-ink, #FFFFFF); font-family: 'Barlow', system-ui, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, color 150ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-chip:active { transform: scale(0.97); } .ds-chip__count { font-size: 12px; color: var(--color-muted, #9E9E9E); font-variant-numeric: tabular-nums; } .ds-chip[aria-pressed=\"true\"] { background: var(--color-ink, #FFFFFF); color: var(--color-on-accent, #0A0A0A); border-color: var(--color-ink, #FFFFFF); } .ds-chip[aria-pressed=\"true\"] .ds-chip__count { color: var(--color-on-accent, #0A0A0A); opacity: 0.6; } .ds-chip:focus-visible { outline: 2px solid var(--color-ink, #FFFFFF); outline-offset: 2px; } @media (hover: hover) and (pointer: fine) { .ds-chip[aria-pressed=\"false\"]:hover { background: var(--color-surface-2, #1C1C1C); } }"
+    },
+    {
+      "name": "Badge and Sample Tag",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Solid 2px badge for real merchandising facts; dashed Sample tag for proof the client has not supplied.",
+      "html": "<div class=\"ds-tags\"><span class=\"ds-badge\">Best seller</span><span class=\"ds-badge ds-badge--outline\">New</span><span class=\"ds-sample\">Sample</span></div>",
+      "css": ".ds-tags { display: flex; align-items: center; gap: 10px; } .ds-badge { display: inline-block; padding: 6px 9px; border-radius: 2px; background: var(--color-ink, #FFFFFF); color: var(--color-on-accent, #0A0A0A); font-family: 'Barlow', system-ui, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; } .ds-badge--outline { background: var(--color-bg, #0A0A0A); color: var(--color-ink, #FFFFFF); box-shadow: inset 0 0 0 1px var(--color-border-strong, #3D3D3D); } .ds-sample { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 2px; border: 1px dashed var(--color-border-strong, #3D3D3D); color: var(--color-muted, #9E9E9E); font-family: 'Barlow', system-ui, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; white-space: nowrap; }"
+    },
+    {
+      "name": "Product Card (collection grid)",
+      "kind": "card",
+      "refersTo": "product-card",
+      "description": "Charcoal card with a light-well packshot, condensed title, sentence-case descriptor below it, rating, price and add to cart.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card__media\"><span class=\"ds-card__badge\">Best seller</span><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><rect x=\"38\" y=\"14\" width=\"24\" height=\"10\" rx=\"2\" fill=\"#3D3D3D\"/><rect x=\"30\" y=\"24\" width=\"40\" height=\"64\" rx=\"6\" fill=\"#0A0A0A\"/><rect x=\"36\" y=\"44\" width=\"28\" height=\"18\" rx=\"1\" fill=\"#ECECEC\"/></svg></div><div class=\"ds-card__info\"><h3 class=\"ds-card__title\">Super Suds</h3><p class=\"ds-card__desc\">Foam cannon soap</p><p class=\"ds-card__rating\"><span class=\"ds-card__stars\">&#9733;&#9733;&#9733;&#9733;&#9733;</span><b>4.9</b><span class=\"ds-card__count\">(318)</span><span class=\"ds-card__sample\">Sample</span></p></div><div class=\"ds-card__foot\"><span class=\"ds-card__price\">$19.95 <s>$21.95</s></span><button class=\"ds-card__atc\">Add to cart</button></div></article>",
+      "css": ".ds-card { position: relative; display: flex; flex-direction: column; width: 280px; background: var(--color-surface, #141414); border: 1px solid var(--color-border, #2B2B2B); border-radius: 4px; overflow: hidden; font-family: 'Barlow', system-ui, sans-serif; transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), border-color 150ms ease; } .ds-card__media { position: relative; aspect-ratio: 1; background: var(--color-well, #ECECEC); display: grid; place-items: center; } .ds-card__media svg { width: 70%; height: 70%; } .ds-card__badge { position: absolute; top: 10px; left: 10px; padding: 6px 9px; border-radius: 2px; background: var(--color-bg, #0A0A0A); color: var(--color-ink, #FFFFFF); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; } .ds-card__info { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 0; flex: 1; } .ds-card__title { margin: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 22px; font-weight: 700; text-transform: uppercase; line-height: 1; color: var(--color-ink, #FFFFFF); } .ds-card__desc { margin: 0; font-size: 14px; line-height: 1.35; color: var(--color-muted, #9E9E9E); } .ds-card__rating { display: flex; align-items: center; gap: 6px; margin: 4px 0 0; font-size: 13px; color: var(--color-body, #D4D4D4); font-variant-numeric: tabular-nums; } .ds-card__stars { color: var(--color-ink, #FFFFFF); letter-spacing: 1px; font-size: 12px; } .ds-card__rating b { color: var(--color-ink, #FFFFFF); font-weight: 600; } .ds-card__count { color: var(--color-muted, #9E9E9E); } .ds-card__sample { display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 2px; border: 1px dashed var(--color-border-strong, #3D3D3D); color: var(--color-muted, #9E9E9E); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; } .ds-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 16px; } .ds-card__price { display: flex; align-items: baseline; gap: 8px; font-weight: 600; color: var(--color-ink, #FFFFFF); font-variant-numeric: tabular-nums; } .ds-card__price s { font-weight: 400; color: var(--color-muted, #9E9E9E); font-size: 0.9em; } .ds-card__atc { min-height: 44px; padding: 0 18px; border-radius: 4px; border: 1.5px solid var(--color-accent, #FFFFFF); background: var(--color-accent, #FFFFFF); color: var(--color-on-accent, #0A0A0A); font-family: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms ease, color 200ms ease; } .ds-card__atc:active { transform: scale(0.97); } .ds-card__atc:focus-visible { outline: 2px solid var(--color-ink, #FFFFFF); outline-offset: 3px; } @media (hover: hover) and (pointer: fine) { .ds-card:hover { transform: translateY(-2px); border-color: var(--color-border-strong, #3D3D3D); } .ds-card__atc:hover { background: transparent; color: var(--color-ink, #FFFFFF); } }"
+    },
+    {
+      "name": "Option Tile",
+      "kind": "custom",
+      "refersTo": "option-tile",
+      "description": "PDP choice between the bottle and the kits that contain it; selected gets a white ring and panel fill.",
+      "html": "<div class=\"ds-options\"><label class=\"ds-option\"><input type=\"radio\" name=\"ds-opt\" checked><span class=\"ds-option__name\">Single</span><span class=\"ds-option__meta\">16 fl oz</span><span class=\"ds-option__price\">$19.95</span></label><label class=\"ds-option\"><input type=\"radio\" name=\"ds-opt\"><span class=\"ds-option__name\">Reset Kit</span><span class=\"ds-option__meta\">Interior set</span><span class=\"ds-option__price\">$49.95</span></label></div>",
+      "css": ".ds-options { display: grid; grid-template-columns: repeat(2, 160px); gap: 8px; font-family: 'Barlow', system-ui, sans-serif; } .ds-option { position: relative; display: flex; flex-direction: column; gap: 3px; padding: 12px 14px 13px; border-radius: 4px; border: 1px solid var(--color-border-strong, #3D3D3D); cursor: pointer; transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-option:active { transform: scale(0.98); } .ds-option input { position: absolute; opacity: 0; pointer-events: none; } .ds-option__name { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 20px; font-weight: 700; text-transform: uppercase; line-height: 1; color: var(--color-ink, #FFFFFF); } .ds-option__meta { font-size: 13px; color: var(--color-muted, #9E9E9E); } .ds-option__price { margin-top: 6px; font-weight: 600; font-size: 15px; color: var(--color-ink, #FFFFFF); font-variant-numeric: tabular-nums; } .ds-option:has(input:checked) { border-color: var(--color-ink, #FFFFFF); box-shadow: inset 0 0 0 1px var(--color-ink, #FFFFFF); background: var(--color-surface, #141414); } .ds-option:has(input:focus-visible) { outline: 2px solid var(--color-ink, #FFFFFF); outline-offset: 3px; } @media (hover: hover) and (pointer: fine) { .ds-option:hover { border-color: var(--color-ink, #FFFFFF); } }"
+    },
+    {
+      "name": "Email Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Charcoal field with a hairline border that turns white on focus.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-email\">Email</label><input id=\"ds-email\" class=\"ds-input\" type=\"email\" placeholder=\"you@example.com\"></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 10px; width: 320px; font-family: 'Barlow', system-ui, sans-serif; } .ds-field label { font-size: 14px; font-weight: 600; letter-spacing: 0.04em; color: var(--color-ink, #FFFFFF); } .ds-input { min-height: 52px; padding: 0 18px; border-radius: 4px; background: var(--color-surface, #141414); border: 1.5px solid var(--color-border, #2B2B2B); color: var(--color-ink, #FFFFFF); caret-color: var(--color-ink, #FFFFFF); font: inherit; transition: border-color 150ms ease; } .ds-input::placeholder { color: var(--color-muted, #9E9E9E); } .ds-input:focus { outline: none; border-color: var(--color-ink, #FFFFFF); } .ds-input[aria-invalid=\"true\"] { border-color: #FF8A8A; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "icon-button",
+      "description": "Uppercase nav links with a scale-in white underline, circular icon buttons.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav__link is-open\" href=\"#\">Shop</a><a class=\"ds-nav__link\" href=\"#\">Kits</a><a class=\"ds-nav__link\" href=\"#\">Learn</a><button class=\"ds-icon-btn\" aria-label=\"Cart\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><path d=\"M5 8h14l-1.2 11H6.2z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/></svg></button></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 2px; height: 72px; padding: 0 16px; background: var(--color-bg, #0A0A0A); border-bottom: 1px solid var(--color-border, #2B2B2B); font-family: 'Barlow', system-ui, sans-serif; } .ds-nav__link { position: relative; display: inline-flex; align-items: center; height: 72px; padding: 0 14px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-body, #D4D4D4); text-decoration: none; transition: color 150ms ease; } .ds-nav__link::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 2px; background: var(--color-ink, #FFFFFF); transform: scaleX(0); transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-nav__link.is-open { color: var(--color-ink, #FFFFFF); } .ds-nav__link.is-open::after { transform: scaleX(1); } .ds-nav__link:focus-visible { outline: 2px solid var(--color-ink, #FFFFFF); outline-offset: 3px; } .ds-icon-btn { margin-left: auto; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: none; color: var(--color-ink, #FFFFFF); cursor: pointer; transition: background-color 150ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-icon-btn svg { width: 22px; height: 22px; } .ds-icon-btn:active { transform: scale(0.94); } .ds-icon-btn:focus-visible { outline: 2px solid var(--color-ink, #FFFFFF); outline-offset: 3px; } @media (hover: hover) and (pointer: fine) { .ds-nav__link:hover { color: var(--color-ink, #FFFFFF); } .ds-icon-btn:hover { background: var(--color-surface-2, #1C1C1C); } }"
+    },
+    {
+      "name": "Subcategory Tile",
+      "kind": "custom",
+      "refersTo": "image-well",
+      "description": "Collection subcategory tile: 16:9 image above a condensed label and a muted line; zooms on hover.",
+      "html": "<a class=\"ds-subcat\" href=\"#\"><span class=\"ds-subcat__media\"><span class=\"ds-subcat__img\"></span></span><span class=\"ds-subcat__text\"><b>Microfiber</b><span>Towels and mitts</span></span></a>",
+      "css": ".ds-subcat { display: flex; flex-direction: column; gap: 10px; width: 170px; text-decoration: none; font-family: 'Barlow', system-ui, sans-serif; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-subcat:active { transform: scale(0.97); } .ds-subcat__media { display: block; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; background: var(--color-well, #ECECEC); } .ds-subcat__img { display: block; width: 100%; height: 100%; background: linear-gradient(135deg, #3D3D3D, #9E9E9E); transition: transform 600ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-subcat__text { display: flex; flex-direction: column; gap: 2px; } .ds-subcat__text b { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 20px; font-weight: 700; line-height: 1; text-transform: uppercase; color: var(--color-ink, #FFFFFF); } .ds-subcat__text span { font-size: 13px; line-height: 1.3; color: var(--color-muted, #9E9E9E); } .ds-subcat:focus-visible { outline: 2px solid var(--color-ink, #FFFFFF); outline-offset: 3px; } @media (hover: hover) and (pointer: fine) { .ds-subcat:hover .ds-subcat__img { transform: scale(1.05); } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Detailing Bay After Dark",
+    "overview": "A black, quiet room where the only colour in sight is the product under the light. The interface is strictly grayscale: near-black ground, charcoal surfaces, hairline borders, white type and white solid calls to action. Colour arrives only through photography, packshots and the products' own infographics, so the bottles, the foam and the finished paint carry all the saturation on the page. Display type is condensed, heavy and uppercase, like stencilled shop signage. Body copy is plain, open and sentence case.\n\nThe system is built as a Shopify Online Store 2.0 theme, and that shapes it. Every colour is a variable fed by a Shopify colour scheme, so B2 Monotone (the client's chosen default) can be swapped for B1 Electric Lime or B3 Carbon & Emerald in the theme editor without touching component CSS. Every block of CSS maps 1:1 to a Liquid section or snippet. Density is retail-medium: generous section rhythm (72 to 120px), tight 12 to 16px grid gaps, and product cards that land above the fold on collection pages.\n\nProof is honest by construction. Anything the client has not yet supplied (ratings, reviews, counts, creator videos, before/after shots, marketplace figures, subscription terms) is shown as a visibly dashed slot labelled \"Sample\", never as a claim.",
+    "keyCharacteristics": [
+      "Grayscale UI; colour comes only from photography and infographics.",
+      "White-background packshots sit in light #ECECEC wells with a multiply blend, never directly on black.",
+      "Barlow Condensed 700 uppercase display over Barlow sentence-case body.",
+      "Flat, hairline-bordered surfaces; depth comes from tone steps, not shadows.",
+      "Pill chips and swatches, 4px cards and buttons, 2px badges.",
+      "Custom easing curves, hover only on real pointers, reduced motion that keeps fades and drops movement.",
+      "Dashed \"Sample\" tags and slots for every piece of unsupplied proof."
+    ],
+    "rules": [
+      { "name": "The Product Carries the Colour Rule", "body": "UI chrome is grayscale. The only saturated pixels on a B2 page come from photography, packshots and infographics. If a new component needs colour to be understood, it is wrong.", "section": "colors" },
+      { "name": "The Scheme Variables Only Rule", "body": "Components reference `--color-*` variables, never raw hex, so a scheme swap restyles everything. The one sanctioned exception is the Shop Pay button, which wears Shop Pay's own purple because it is a third-party mark.", "section": "colors" },
+      { "name": "The Light Well Rule", "body": "A packshot shot on white always sits in the light well with `mix-blend-mode: multiply`. Never put a white-box packshot on the dark ground, and never put a transform on the well's image container (a transform isolates the blend and brings the white box back).", "section": "colors" },
+      { "name": "The Two Widths Rule", "body": "Headings and product names are Barlow Condensed 700 uppercase with line-height at or below 1.05. Body, descriptions, meta and quotes in sentence case are Barlow. Uppercase in Barlow is reserved for buttons, nav, badges, labels and counts; it is never used for descriptive copy.", "section": "typography" },
+      { "name": "The Tabular Figures Rule", "body": "Prices, ratings, counts, step numbers and stats use `font-variant-numeric: tabular-nums` so they never jitter when they change.", "section": "typography" },
+      { "name": "The Hairline Not Shadow Rule", "body": "Cards, panels and drawers are separated by a 1px hairline and a tone step. A drop shadow is allowed only on a control that floats over an image.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep every UI colour on a `--color-*` variable so B2, B1 and B3 stay one theme-editor switch apart.",
+      "Do put every white-background packshot in the light well (#ECECEC) with `mix-blend-mode: multiply`.",
+      "Do label every unsupplied rating, review, count, video, before/after, marketplace figure or subscription term with a dashed \"Sample\" tag or a dashed slot.",
+      "Do set headings and product names in Barlow Condensed 700 uppercase, and descriptions in Barlow sentence case below the title.",
+      "Do use the custom curves: ease-out `cubic-bezier(0.23, 1, 0.32, 1)` for entering and responding, ease-in-out `cubic-bezier(0.77, 0, 0.175, 1)` for on-screen movement, the drawer curve `cubic-bezier(0.32, 0.72, 0, 1)` for drawers and sheets. Constant motion (ticker, progress) stays linear.",
+      "Do make exits faster than entrances (drawers 420ms in / 280ms out, mega menu 220ms in / 150ms out).",
+      "Do gate hover effects behind `(hover: hover) and (pointer: fine)` and give touch a press state (scale 0.94 to 0.98) instead.",
+      "Do keep fades and remove movement under `prefers-reduced-motion`: fewer and gentler, not zero.",
+      "Do use tabular figures for prices, ratings and counts."
+    ],
+    "donts": [
+      "Don't introduce a UI accent colour in B2; colour belongs to the photography.",
+      "Don't place a white-box packshot on the dark ground, or transform the element that holds a multiplied packshot.",
+      "Don't show a rating, review count, customer number or testimonial as fact before the client supplies it.",
+      "Don't use drop shadows on cards, panels or drawers; separate them with a hairline and a tone step.",
+      "Don't use the browser's built-in `ease` curves for movement, or animate anything on hover for touch input.",
+      "Don't stagger per-card entrances in a filtered grid; the grid fades and settles as one.",
+      "Don't add uppercase labels above product titles or section headings."
+    ]
+  }
+}

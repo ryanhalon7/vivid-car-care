@@ -8,7 +8,8 @@
         "value": "*",
         "files": [
           "mockups/homepage.html",
-          "mockups/product.html"
+          "mockups/product.html",
+          "mockups/collection.html"
         ],
         "createdAt": "2026-12-06T04:49:02.846Z",
         "reason": "User requested a marquee ticker for the announcement bar (2026-12-05). Mitigated: pauses on hover/focus, pause toggle (WCAG 2.2.2), static under reduced motion"
@@ -27,7 +28,8 @@
         "value": "*",
         "files": [
           "mockups/homepage.html",
-          "mockups/product.html"
+          "mockups/product.html",
+          "mockups/collection.html"
         ],
         "createdAt": "2026-12-06T04:49:03.142Z",
         "reason": "Claude triage: opacity-0 images are product-card hover swap photos (.product-card__media > img.alt), shown on hover"
@@ -40,6 +42,33 @@
         ],
         "createdAt": "2026-12-06T20:00:00.000Z",
         "reason": "Claude triage: flagged elements are the shared announcement bar and header (same as homepage), full-bleed section bands inset by .page-width gutter, the gallery stage and hotspot panel whose images fill the frame by design (hotspot title has 20-44px inset), and FAQ hairline rows (summary has 14px vertical padding). Verified in 1440/1024/390 screenshots"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "mockups/collection.html"
+        ],
+        "createdAt": "2026-12-06T22:30:00.000Z",
+        "reason": "Claude triage: flagged elements are the shared announcement bar and header (same as homepage/PDP) and the before/after photo pair in the review proof block, which fills its frame by design (captions inset 12px). Verified in 1440/1024/390 screenshots"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          "mockups/collection.html"
+        ],
+        "createdAt": "2026-12-06T22:30:00.000Z",
+        "reason": "Claude triage: the flagged text is the review pull quote set in the display face (Barlow Condensed, 30-44px, uppercase), the world's display voice, not body copy"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "mockups/collection.html"
+        ],
+        "createdAt": "2026-12-06T22:30:00.000Z",
+        "reason": "Claude triage: 1.02 line-height is on the 30-44px condensed display pull quote, matching the world's .h1/.h2 display leading"
       }
     ]
   },
