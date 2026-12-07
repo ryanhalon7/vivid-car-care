@@ -12,16 +12,10 @@ const FREE_SHIPPING_THRESHOLD = 85;            // theme setting
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const money = (n) => '$' + n.toFixed(2);
 
-/* ---------- Announcement bar: marquee ticker with a pause toggle ---------- */
+/* ---------- Announcement bar: marquee ticker (pauses on hover/focus) ---------- */
 (() => {
   const bar = document.querySelector('[data-marquee]');
   if (!bar) return;
-  const toggle = bar.querySelector('[data-marquee-toggle]');
-  toggle.addEventListener('click', () => {
-    const paused = bar.classList.toggle('is-paused');
-    toggle.setAttribute('aria-pressed', String(paused));
-    toggle.setAttribute('aria-label', paused ? 'Play announcements' : 'Pause announcements');
-  });
   // Keep the ticker speed constant (px per second) whatever the text length or screen width.
   const track = bar.querySelector('.marquee__track');
   const setSpeed = () => {
