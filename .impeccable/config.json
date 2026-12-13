@@ -69,6 +69,69 @@
         ],
         "createdAt": "2026-12-06T22:30:00.000Z",
         "reason": "Claude triage: 1.02 line-height is on the 30-44px condensed display pull quote, matching the world's .h1/.h2 display leading"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "mockups/affiliates.html"
+        ],
+        "createdAt": "2026-12-13T22:53:06.153Z",
+        "reason": "User requested a marquee ticker for the announcement bar (2026-12-05); same shared chrome as homepage/PDP/PLP. Mitigated: pauses on hover/focus, pause toggle, static under reduced motion"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "mockups/affiliates.html"
+        ],
+        "createdAt": "2026-12-13T22:53:06.259Z",
+        "reason": "Claude triage: flagged elements are the shared announcement bar and header (same as homepage/PDP/PLP), full-bleed section bands and the compact page hero (text inset by section padding 40-120px and the .page-width gutter), and FAQ hairline rows (summary has 14px vertical padding in a 72px row). Verified in 1440/390 screenshots"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "mockups/wholesale-application.html"
+        ],
+        "createdAt": "2026-12-13T22:53:06.384Z",
+        "reason": "User requested a marquee ticker for the announcement bar (2026-12-05); same shared chrome as homepage/PDP/PLP. Mitigated: pauses on hover/focus, pause toggle, static under reduced motion"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "mockups/wholesale-application.html"
+        ],
+        "createdAt": "2026-12-13T22:53:06.512Z",
+        "reason": "Claude triage: flagged elements are the shared announcement bar and header (same as homepage/PDP/PLP), full-bleed section bands and the compact page hero (text inset by section padding 40-120px and the .page-width gutter), and FAQ hairline rows (summary has 14px vertical padding in a 72px row). Verified in 1440/390 screenshots"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "mockups/safety-data-sheets.html"
+        ],
+        "createdAt": "2026-12-13T22:53:06.613Z",
+        "reason": "User requested a marquee ticker for the announcement bar (2026-12-05); same shared chrome as homepage/PDP/PLP. Mitigated: pauses on hover/focus, pause toggle, static under reduced motion"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "mockups/safety-data-sheets.html"
+        ],
+        "createdAt": "2026-12-13T22:53:06.728Z",
+        "reason": "Claude triage: flagged elements are the shared announcement bar and header (same as homepage/PDP/PLP), full-bleed section bands and the compact page hero (text inset by section padding 40-120px and the .page-width gutter), and FAQ hairline rows (summary has 14px vertical padding in a 72px row). Verified in 1440/390 screenshots"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "mockups/affiliates.html"
+        ],
+        "createdAt": "2026-12-13T22:53:06.827Z",
+        "reason": "Claude triage: the 1.8:1 text is the decorative step numerals (.numbered__num, aria-hidden, the list is an <ol>), the same treatment as the shipped numbered-features section; they turn white on hover. Step titles and text meet contrast"
       }
     ]
   },
