@@ -50,7 +50,7 @@ Product listings (collection grid, search, homepage lineup, "You might also like
 - Custom OS 2.0 theme built from scratch. Dawn is a pattern reference only.
 - JSON templates and sections everywhere, so every page can be rearranged in the theme editor.
 - Vanilla JS only: small deferred custom elements (`<cart-drawer>`, `<collection-filters>`, `<resource-filter>`), loaded only by the sections that need them.
-- Quality gate: `shopify theme check` must show 0 errors before merging to `main`. The 5 known warnings are Google Fonts loading remotely and main-product's Liquid complexity.
+- Quality gate: `shopify theme check` must show 0 errors before merging to `main`. As of 2026-12-14 the only warning is main-product's Liquid complexity (121 vs a limit of 120).
 
 ### Design tokens → theme settings
 - B1, B2 and B3, plus `scheme-light`, are Shopify **color schemes**. `theme.liquid` turns each one into a `.color-<id>` class that sets the `--color-*` variables. `snippets/scheme-class.liquid` applies a section's scheme and adds `scheme-light` on light backgrounds. Components use only these variables, never raw hex values.
@@ -281,3 +281,12 @@ Open for Ryan: is the Wix import in launch scope or phase 2, and do the extra pr
 - `layout/theme.liquid` loads `component-product-card.css` on every page; move it into the sections that render cards.
 - Empty blog: `/blogs/news` has no posts and no empty-state message.
 - Kit pages: switching variants doesn't update the savings panel. Quantities above 1 can't be expressed in `kit_contents`, so the saving is understated for those kits.
+
+**Health check of the draft theme (2026-12-14)**
+- Theme check: 0 errors, 1 warning (main-product Liquid complexity 121/120). All 24 JSON files parse. Branches `content-pages` and `page-handle-fixes` are fully merged.
+- 22 key URLs return 200 on the draft (404 page returns 404), including product and search pages. At 390px and 1440px: no horizontal overflow, one h1 per page, no broken images, no theme JS errors. Add to cart → drawer → free-shipping bar → upsell all work.
+- **Bug:** `templates/product.json` `image-banner` ("Made for people who notice", Overhaul copy, "See the Reset Kit") isn't limited to Overhaul, so it shows on every product page. The other Overhaul sections use `only_products`; `image-banner` has no such setting.
+- **Product pages beyond Overhaul are thin:** the rich sections are Overhaul-only, so other products get the buy box, description, reels, related items and the trust row. Scaling means filling `custom.how_to_use` / `custom.faqs` per product, or alternate product templates.
+- **Shop All (`/collections/all`) shows 103 products sorted A–Z**, led by bulk and accessory items (truck brush, spigot, air blow gun). The homepage says "20 products in the lineup". Decide what Shop All should contain and its default sort (a collection with the handle `all` would allow both).
+- Card labels show the product type "16 ounce bottles"; product type cleanup (§3) is still open.
+- Confirmed the add-to-cart accessible-name issue: visible "Add to cart · $19.95" vs aria-label "Add Overhaul All-Purpose Cleaner to cart, $19.95".
