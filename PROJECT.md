@@ -85,6 +85,15 @@ Product listings (collection grid, search, homepage lineup, "You might also like
 | Product | `reviews.rating`, `reviews.rating_count` | rating / integer | Stars (written by the reviews app) |
 | Page | `custom.hero_heading`, `custom.hero_text`, `custom.hero_image` | text / rich text / image | Page hero on shared templates (the 3 wholesale audience pages) |
 | Metaobject | `faq` | question, answer | FAQ page (`all_faqs`) and product pages |
+| Product | `custom.highlights`, `custom.how_to_use` | list of single line text / multi-line text | Buy box checklist; directions text (how-to fallback) |
+| Product | `custom.description_heading` | single line text | Heading above the description |
+| Product | `custom.features` → metaobject `product_feature` (icon, title, text) | list | "Why … earns a spot" (feature-compare) |
+| Product | `custom.surfaces` → `surface_card` (image, title, text, method); `custom.surfaces_lede` | list / text | "Where … works" (surface-cards) |
+| Product | `custom.hotspots` → `label_hotspot` (title, text, x, y, side, direction); `custom.label_image` | list / file | "Read the label" (hot-spots) |
+| Product | `custom.how_to_steps` → `how_to_step` (image, title, text); `custom.how_to_lede` | list / text | How-to step cards |
+| Product | `custom.banner_heading`, `banner_text`, `banner_image`, `banner_link` (product ref), `banner_button_label` | text / file / product | Product banner (image-banner); shows only when `banner_heading` is set |
+
+The product and kit templates have one metafield-driven instance of each section, hidden on Overhaul (`except_products`) and on any product without data. Overhaul keeps its block-built sections. Metaobject definitions need Storefronts access on.
 
 ### Conversion features
 Ajax cart drawer re-rendered with the Section Rendering API · free-shipping progress bar · kit upsell with product recommendations as a fallback · predictive search · Search & Discovery filters · dynamic checkout buttons (Shop Pay, Apple Pay).
