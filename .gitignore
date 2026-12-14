@@ -20,3 +20,6 @@ node_modules/
 # Theme repos are their own git repos (Shopify GitHub integration needs the theme at repo root)
 vivid-theme/
 vivid-storefront/
+
+# Claude Code agent worktrees
+.claude/worktrees/

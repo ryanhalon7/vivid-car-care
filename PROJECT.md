@@ -249,7 +249,9 @@ Open for Ryan: is the Wix import in launch scope or phase 2, and do the extra pr
 - [ ] Add FAQ entries (Content → Metaobjects → FAQ)
 - [ ] Shipping and Refund policies (Settings → Policies)
 - [x] Redirects: `/collections/shop-all` and the two old kit collections (they take effect only once those collections are removed). Not added: `stocking-stuffer-mix-match` → `/collections/gifts`, because `gifts` doesn't exist
-- [ ] **Collections: decide before building.** The store already has ~50 automated collections (title and tag rules), including `best-sellers` (tag `best-seller`), `exterior`, `interior`, `wheels-tires-trim`, `kits-bundles`, `aerosols`, `bulk-chemicals` and many subcategories, covering products beyond the 21 in §3. The §3 plan (tag-driven `cat:*` collections, `kits`, `microfiber-tools`, `gifts`) would duplicate them. Recommended: point the theme's menus and tiles at the existing handles instead
+- [x] Theme menus, footer and tiles now use the existing collections (2026-12-13): `best-sellers`, `exterior`, `interior`, `wheels-tires-trim`, `microfiber-towels`, `kits-bundles`, plus sub-collections in the mega menus. Gift Finder and "Gifts" still use `/collections/all` price filters, because there is no gifts collection
+- [ ] **Collection data to fix in admin:** `best-sellers` is hand-tagged (`best-seller`) with 11 products, different from the homepage "Best sellers" tab. Bulk 1/5/55-gallon items appear in consumer collections (`exterior`, `car-soaps`, `wheel-tire-cleaners`, `tire-dressings`, `drying-aids-detail-sprays`, `interior-cleaners-dressings`, `bug-tar-solvent`, `all-purpose-cleaners-degreasers`); add a "not tagged bulk" condition or similar. `drying-towels` has 1 active product; the twisted-loop towel may be missing from `microfiber-towels`; `kits-bundles` includes a vacuum hose; `aerosols` includes a tan dye
+- [ ] **Collections: original note.** The store already has ~50 automated collections (title and tag rules), including `best-sellers` (tag `best-seller`), `exterior`, `interior`, `wheels-tires-trim`, `kits-bundles`, `aerosols`, `bulk-chemicals` and many subcategories, covering products beyond the 21 in §3. The §3 plan (tag-driven `cat:*` collections, `kits`, `microfiber-tools`, `gifts`) would duplicate them. Recommended: point the theme's menus and tiles at the existing handles instead
 - [ ] Kits: fill `custom.kit_contents` on the 4 kits and set their template to `product.kit`
 - [ ] Logo files in the header and announcement bar
 - [ ] Publish the "vivid-theme/main" theme after client approval
@@ -273,8 +275,7 @@ Open for Ryan: is the Wix import in launch scope or phase 2, and do the extra pr
 
 **Pre-review audit findings (2026-12-13)**
 - Done: "Your Privacy Choices" footer link on every page; pause/play buttons on the hero slideshow and looping reels; per-scheme error color (`--color-error`).
-- Open: the announcement bar marquee scrolls with no pause button, so touch users can't stop it (WCAG 2.2.2). It pauses only on hover or focus.
-- Open: on the collection promo reels, the large TikTok play icon stays visible while the video plays, next to the new pause button.
+- Done (round 3): pause/play button on the announcement bar; collection promo video reels show one control (an arrow marks the link).
 - Add-to-cart buttons with custom visible text should include that text in their accessible name (`snippets/atc-button.liquid`, WCAG 2.5.3).
 - Translate the hard-coded English labels in `main-product` and `video-reels` into locale strings; add an h2 on search results.
 - `layout/theme.liquid` loads `component-product-card.css` on every page; move it into the sections that render cards.
