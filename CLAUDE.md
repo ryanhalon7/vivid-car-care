@@ -4,7 +4,7 @@
 - `vivid-theme/` is the real site: a custom Shopify OS 2.0 theme and **its own git repo** (github.com/ryanhalon7/vivid-theme). It is gitignored here. **Make changes here by default.**
 - `mockups/` holds the older static HTML comps (Netlify preview). Edit them only when asked to by name.
 - `vivid-storefront/` is reference material (old theme, product export CSV). Don't edit it.
-- Planning docs: PROJECT.md, ARCHITECTURE.md, DESIGN.md, SITEMAP.md, FEEDBACK.md (open client requests).
+- Docs: PROJECT.md (status, architecture, sitemap, feedback, launch checklist, open questions), DESIGN.md and PRODUCT.md (read by the Impeccable tool; keep their names).
 
 ## Going live
 - Shopify's GitHub integration syncs `vivid-theme` `main` to the store theme. **Pushing to `main` deploys.**

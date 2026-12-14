@@ -20,16 +20,16 @@ Vivid Car Care sells car-care chemicals (16 oz bottles and aerosols), microfiber
 
 ## Operating Context
 
-- Custom Shopify Online Store 2.0 theme. Every mockup must port 1:1 to Liquid sections and blocks ([ARCHITECTURE.md](ARCHITECTURE.md)).
+- Custom Shopify Online Store 2.0 theme. Every mockup must port 1:1 to Liquid sections and blocks ([PROJECT.md §2](PROJECT.md)).
 - Static mockups live in `mockups/`. The client previews them on Netlify.
-- Sales channels: the D2C site, TikTok Shop, and a planned B2B wholesale portal and affiliate program ([SITEMAP.md](SITEMAP.md)).
+- Sales channels: the D2C site, TikTok Shop, and a planned B2B wholesale portal and affiliate program ([PROJECT.md §3](PROJECT.md)).
 
 ## Capabilities and Constraints
 
 - Free US shipping on orders of $85+.
 - Shop Pay, Apple Pay and major cards.
 - Safety Data Sheets are published for every product.
-- Catalog: 21 live products ([SITEMAP.md §5](SITEMAP.md)). The client has added products since the original 10-SKU list.
+- Catalog: 21 live products ([PROJECT.md §3](PROJECT.md)). The client has added products since the original 10-SKU list.
 - Undecided: whether subscriptions exist, which wholesale and affiliate apps to use, and the free-shipping threshold versus the Full Kit's $83.95 price.
 
 ## Brand Commitments
