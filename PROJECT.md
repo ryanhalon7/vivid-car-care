@@ -36,6 +36,7 @@ Session rules for Claude are in [CLAUDE.md](CLAUDE.md).
 | Product | `product.html` (shown with Overhaul) | `product.json` |
 | Collection | `collection.html` (shown with Shop All) | `collection.json` |
 | Cart, search, blog, article, 404 | none | built |
+| Kits | none | `product.kit` (what's in the kit + savings from `custom.kit_contents`) |
 | Affiliates, Wholesale Application, Safety Data Sheets | `affiliates.html`, `wholesale-application.html`, `safety-data-sheets.html` | `page.affiliates`, `page.wholesale-application`, `page.sds` |
 | Wholesale + 3 audience pages, Contact, Creator Resources, FAQ, About | built on the shared layouts in §4, no separate mockups | `page.wholesale`, `page.wholesale-audience`, `page.contact`, `page.creator-resources`, `page.faq`, `page.about` |
 
@@ -238,12 +239,14 @@ Open for Ryan: is the Wix import in launch scope or phase 2, and do the extra pr
 ## 6. Launch checklist (Shopify admin)
 
 - [x] Pages created with templates assigned: Contact, Safety Data Sheets (`sds`), Wholesale Account Application (`wholesale-application`), Affiliates (`affiliates`)
-- [ ] Create and assign the rest: Wholesale (`wholesale`), Dealerships / Retail & Distributors / Detailers (`wholesale-audience`, handles `dealerships`, `retail`, `detailers`), Creator Resources (`creator-resources`), FAQ (`faq`), About (`about`)
+- [x] Created **hidden**, with templates assigned (2026-12-13): Wholesale (`wholesale`), Dealerships / Retail & Distributors / Detailers (`wholesale-audience`), Creator Resources (`creator-resources`), FAQ (`faq`), About Vivid (`about`)
+- [ ] Make those 7 pages visible when the theme is published, and write the page body text for the 3 audience pages
 - [ ] Page metafield definitions `custom.hero_heading`, `custom.hero_text`, `custom.hero_image`, filled on the 3 audience pages
 - [ ] Product metafield `custom.sds_file` (PDF) on every chemical product. The current PDFs are linked in the SDS page body
 - [ ] Metaobject `faq` (question, answer) with entries
 - [ ] Shipping and Refund policies (Settings → Policies)
 - [ ] Automated collections and tag cleanup (§3), redirects (§3)
+- [ ] Kits: fill `custom.kit_contents` on the 4 kits and set their template to `product.kit`
 - [ ] Logo files in the header and announcement bar
 - [ ] Publish the "vivid-theme/main" theme after client approval
 
@@ -262,4 +265,14 @@ Open for Ryan: is the Wix import in launch scope or phase 2, and do the extra pr
 
 **Technical**
 - Reviews app (Judge.me, Okendo or the current one); email platform (Shopify Email or Klaviyo); subscriptions (would need selling plans).
-- Self-host the Barlow fonts instead of Google Fonts (clears the theme-check warning and saves a connection).
+- Review the product pages and search in a browser. Automated requests to those URLs get rate-limited (HTTP 429), so the 2026-12-13 render check didn't cover them.
+
+**Pre-review audit findings (2026-12-13) that need a decision**
+- Footer: add the "Data sharing opt-out" link (`/pages/data-sharing-opt-out`) to the bottom row. It's likely a legal requirement. Needs a `footer.liquid` change.
+- Add a pause button to the hero slideshow and looping reels. Touch users can't stop them today (WCAG 2.2.2).
+- Add-to-cart buttons with custom visible text should include that text in their accessible name (`snippets/atc-button.liquid`, WCAG 2.5.3).
+- Add an error color to the color schemes. Today `#FF8A8A` is hard-coded and has low contrast on `scheme-light`.
+- Translate the hard-coded English labels in `main-product` and `video-reels` into locale strings; add an h2 on search results.
+- `layout/theme.liquid` loads `component-product-card.css` on every page; move it into the sections that render cards.
+- Empty blog: `/blogs/news` has no posts and no empty-state message.
+- Kit pages: switching variants doesn't update the savings panel. Quantities above 1 can't be expressed in `kit_contents`, so the saving is understated for those kits.
