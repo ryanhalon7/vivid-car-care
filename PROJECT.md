@@ -241,11 +241,14 @@ Open for Ryan: is the Wix import in launch scope or phase 2, and do the extra pr
 - [x] Pages created with templates assigned: Contact, Safety Data Sheets (`sds`), Wholesale Account Application (`wholesale-application`), Affiliates (`affiliates`)
 - [x] Created **hidden**, with templates assigned (2026-12-13): Wholesale (`wholesale`), Dealerships / Retail & Distributors / Detailers (`wholesale-audience`), Creator Resources (`creator-resources`), FAQ (`faq`), About Vivid (`about`)
 - [ ] Make those 7 pages visible when the theme is published, and write the page body text for the 3 audience pages
-- [ ] Page metafield definitions `custom.hero_heading`, `custom.hero_text`, `custom.hero_image`, filled on the 3 audience pages
-- [ ] Product metafield `custom.sds_file` (PDF) on every chemical product. The current PDFs are linked in the SDS page body
-- [ ] Metaobject `faq` (question, answer) with entries
+- [x] Metafield definitions created (2026-12-13). Product: `kit_contents`, `kit_upgrades`, `setup_caption`, `sds_file`, `faqs`, `short_title`, `subtitle`, `card_label`, `size`, `badge`. Page: `hero_heading`, `hero_text`, `hero_image`. Not defined yet because their types are unconfirmed: `highlights`, `amazon_rank`, `tiktok_sold`
+- [x] Metaobject definition `faq` (question, answer; readable by the storefront)
+- [ ] Fill the page hero fields on the 3 audience pages
+- [ ] Upload an SDS PDF to `custom.sds_file` on every chemical product. The current PDFs are linked in the SDS page body
+- [ ] Add FAQ entries (Content → Metaobjects → FAQ)
 - [ ] Shipping and Refund policies (Settings → Policies)
-- [ ] Automated collections and tag cleanup (§3), redirects (§3)
+- [x] Redirects: `/collections/shop-all` and the two old kit collections (they take effect only once those collections are removed). Not added: `stocking-stuffer-mix-match` → `/collections/gifts`, because `gifts` doesn't exist
+- [ ] **Collections: decide before building.** The store already has ~50 automated collections (title and tag rules), including `best-sellers` (tag `best-seller`), `exterior`, `interior`, `wheels-tires-trim`, `kits-bundles`, `aerosols`, `bulk-chemicals` and many subcategories, covering products beyond the 21 in §3. The §3 plan (tag-driven `cat:*` collections, `kits`, `microfiber-tools`, `gifts`) would duplicate them. Recommended: point the theme's menus and tiles at the existing handles instead
 - [ ] Kits: fill `custom.kit_contents` on the 4 kits and set their template to `product.kit`
 - [ ] Logo files in the header and announcement bar
 - [ ] Publish the "vivid-theme/main" theme after client approval
@@ -267,11 +270,11 @@ Open for Ryan: is the Wix import in launch scope or phase 2, and do the extra pr
 - Reviews app (Judge.me, Okendo or the current one); email platform (Shopify Email or Klaviyo); subscriptions (would need selling plans).
 - Review the product pages and search in a browser. Automated requests to those URLs get rate-limited (HTTP 429), so the 2026-12-13 render check didn't cover them.
 
-**Pre-review audit findings (2026-12-13) that need a decision**
-- Footer: add the "Data sharing opt-out" link (`/pages/data-sharing-opt-out`) to the bottom row. It's likely a legal requirement. Needs a `footer.liquid` change.
-- Add a pause button to the hero slideshow and looping reels. Touch users can't stop them today (WCAG 2.2.2).
+**Pre-review audit findings (2026-12-13)**
+- Done: "Your Privacy Choices" footer link on every page; pause/play buttons on the hero slideshow and looping reels; per-scheme error color (`--color-error`).
+- Open: the announcement bar marquee scrolls with no pause button, so touch users can't stop it (WCAG 2.2.2). It pauses only on hover or focus.
+- Open: on the collection promo reels, the large TikTok play icon stays visible while the video plays, next to the new pause button.
 - Add-to-cart buttons with custom visible text should include that text in their accessible name (`snippets/atc-button.liquid`, WCAG 2.5.3).
-- Add an error color to the color schemes. Today `#FF8A8A` is hard-coded and has low contrast on `scheme-light`.
 - Translate the hard-coded English labels in `main-product` and `video-reels` into locale strings; add an h2 on search results.
 - `layout/theme.liquid` loads `component-product-card.css` on every page; move it into the sections that render cards.
 - Empty blog: `/blogs/news` has no posts and no empty-state message.

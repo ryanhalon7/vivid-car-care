@@ -207,7 +207,7 @@ A monotone ladder from near-black to white, with one light grey reserved for pro
 - **Light Well** (well): the background behind white-background packshots. Packshots multiply onto it, so their white box disappears.
 
 ### Status
-- **Soft Signal Red** (error): newsletter validation border and message only. It is the one non-grey UI colour in B2.
+- **Soft Signal Red** (error, `#FF8A8A`): form, newsletter and cart-drawer error borders and messages only. It is the one non-grey UI colour in B2. It is a per-scheme setting (`--color-error`); `scheme-light` uses `#C62828` to keep 4.5:1 contrast on white.
 
 ### Alternate schemes (kept swappable)
 The same token set is defined three times in `base.css` as `.color-scheme-b2` (default, also on `:root`), `.color-scheme-b1` and `.color-scheme-b3`, and ports to Shopify's `color_scheme_group`. B1 **Electric Lime** swaps the accent to the lime (scheme-b1-accent) over a cool near-black (scheme-b1-ground). B3 **Carbon & Emerald** swaps it to emerald (scheme-b3-accent) over a green-tinted carbon (scheme-b3-ground) with a faintly green well. In both, ink stays near-white, so headings and prices stay white and only accent-filled elements (primary buttons) change hue.
