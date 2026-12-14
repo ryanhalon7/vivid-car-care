@@ -276,11 +276,16 @@ Open for Ryan: is the Wix import in launch scope or phase 2, and do the extra pr
 **Pre-review audit findings (2026-12-13)**
 - Done: "Your Privacy Choices" footer link on every page; pause/play buttons on the hero slideshow and looping reels; per-scheme error color (`--color-error`).
 - Done (round 3): pause/play button on the announcement bar; collection promo video reels show one control (an arrow marks the link).
-- Add-to-cart buttons with custom visible text should include that text in their accessible name (`snippets/atc-button.liquid`, WCAG 2.5.3).
-- Translate the hard-coded English labels in `main-product` and `video-reels` into locale strings; add an h2 on search results.
-- `layout/theme.liquid` loads `component-product-card.css` on every page; move it into the sections that render cards.
-- Empty blog: `/blogs/news` has no posts and no empty-state message.
-- Kit pages: switching variants doesn't update the savings panel. Quantities above 1 can't be expressed in `kit_contents`, so the saving is understated for those kits.
+- Done (2026-12-14, theme `7971220`):
+  - Add-to-cart accessible names start with the visible label (WCAG 2.5.3).
+  - Storefront labels in `main-product` and `video-reels` moved to locale strings. A few theme-editor-only sample labels stay in English.
+  - Search results h2; blog empty state (copy needs client sign-off).
+  - Card CSS loads only in sections that render cards; add-to-cart styles moved to the global `component-atc.css`.
+  - Kit savings follow the selected variant (the `variant:change` event from `product.js`). Optional `custom.kit_quantities` (list.number_integer, same order as `kit_contents`) adds "2×" and correct totals.
+  - main-product complexity warning cleared (`snippets/product-json.liquid`); theme check now shows no offenses.
+  - Overhaul's "Made for people who notice" banner limited to Overhaul.
+  - Product and kit templates gained metafield-driven `how-to-product` and `faq-product` sections. They render `custom.how_to_use` / `custom.faqs` on any non-Overhaul product, and nothing when those are empty. `custom.how_to_use` (rich text) may still need a definition.
+- Open: gift-feature's price doesn't follow swatch changes (handled in `theme.js`); kit quantities match `kit_contents` by position.
 
 **Health check of the draft theme (2026-12-14)**
 - Theme check: 0 errors, 1 warning (main-product Liquid complexity 121/120). All 24 JSON files parse. Branches `content-pages` and `page-handle-fixes` are fully merged.
