@@ -240,7 +240,8 @@ Open for Ryan: is the Wix import in launch scope or phase 2, and do the extra pr
 
 - [x] Pages created with templates assigned: Contact, Safety Data Sheets (`sds`), Wholesale Account Application (`wholesale-application`), Affiliates (`affiliates`)
 - [x] Created **hidden**, with templates assigned (2026-12-13): Wholesale (`wholesale`), Dealerships / Retail & Distributors / Detailers (`wholesale-audience`), Creator Resources (`creator-resources`), FAQ (`faq`), About Vivid (`about`)
-- [ ] Make those 7 pages visible when the theme is published, and write the page body text for the 3 audience pages
+- [x] Those 7 pages made visible (2026-12-13) so they work in the draft preview. They are also reachable on the live site, shown in the old theme's plain page layout, though nothing links to them there
+- [ ] Write the page body text for the 3 audience pages
 - [x] Metafield definitions created (2026-12-13). Product: `kit_contents`, `kit_upgrades`, `setup_caption`, `sds_file`, `faqs`, `short_title`, `subtitle`, `card_label`, `size`, `badge`. Page: `hero_heading`, `hero_text`, `hero_image`. Not defined yet because their types are unconfirmed: `highlights`, `amazon_rank`, `tiktok_sold`
 - [x] Metaobject definition `faq` (question, answer; readable by the storefront)
 - [ ] Fill the page hero fields on the 3 audience pages
