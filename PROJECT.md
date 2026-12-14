@@ -285,7 +285,16 @@ Open for Ryan: is the Wix import in launch scope or phase 2, and do the extra pr
   - main-product complexity warning cleared (`snippets/product-json.liquid`); theme check now shows no offenses.
   - Overhaul's "Made for people who notice" banner limited to Overhaul.
   - Product and kit templates gained metafield-driven `how-to-product` and `faq-product` sections. They render `custom.how_to_use` / `custom.faqs` on any non-Overhaul product, and nothing when those are empty. `custom.how_to_use` (rich text) may still need a definition.
-- Open: gift-feature's price doesn't follow swatch changes (handled in `theme.js`); kit quantities match `kit_contents` by position.
+  - Safety Data Sheets page (theme `ffe28ca`): once products have `custom.sds_file`, the page body still shows below the cards as "Other safety data sheets", so sheets that fit no single product stay listed. Optional `custom.sds_files` (list of files) gives one card several PDFs (Odor Bomb's 4 scents). After filling the files, trim the page body to the unmatched sheets.
+  - gift-feature price, compare-at and saving follow the selected swatch. The section is not on any template right now.
+- Open: kit quantities match `kit_contents` by position.
+
+**Admin changeset (2026-12-14)**
+- Drafted from a read-only storefront crawl and kept locally, outside the public repo: kits, collections, Shop All, Gifts, product types and card labels, SDS mapping, redirects, plus draft copy (audience pages, FAQs, how-to) awaiting client approval.
+- Store data changes need `shopify store auth --store y0efk5-av.myshopify.com` (a browser login) or manual admin work.
+- Blocking client decisions: whether the 17 one-gallon products are consumer or wholesale-only (the draft homepage "Best sellers" tab shows the `best-sellers` collection, which is 11 gallon jugs); 1-gallon variants on Super Suds and Ultra Shine; Gifts holiday-only or year-round; the brush kit in Kits & Bundles; copy approval; shipping and refund policy text.
+- Don't change or redirect `stocking-stuffer-mix-match` before Dec 25 (active promo).
+- No SDS exists yet for the gallon formulas, Metal Polish or Wipe Out, so PRODUCT.md's "SDS for every product" isn't true yet.
 
 **Health check of the draft theme (2026-12-14)**
 - Theme check: 0 errors, 1 warning (main-product Liquid complexity 121/120). All 24 JSON files parse. Branches `content-pages` and `page-handle-fixes` are fully merged.
