@@ -54,7 +54,7 @@ Product listings (collection grid, search, homepage lineup, "You might also like
 
 ### Design tokens → theme settings
 - B1, B2 and B3, plus `scheme-light`, are Shopify **color schemes**. `theme.liquid` turns each one into a `.color-<id>` class that sets the `--color-*` variables. `snippets/scheme-class.liquid` applies a section's scheme and adds `scheme-light` on light backgrounds. Components use only these variables, never raw hex values.
-- Fonts: Barlow Condensed (headings, uppercase) and Barlow (body), currently loaded from Google Fonts.
+- Fonts: Barlow Condensed (headings, uppercase) and Barlow (body), self-hosted as latin-subset woff2 in `assets/` (`snippets/fonts.liquid`, SIL OFL 1.1). The two above-the-fold faces are preloaded.
 - Theme settings hold the free-shipping threshold ($85), announcement text, socials and cart behavior. The client edits these without code.
 
 ### Sections → data sources
@@ -92,6 +92,8 @@ Product listings (collection grid, search, homepage lineup, "You might also like
 | Product | `custom.hotspots` → `label_hotspot` (title, text, x, y, side, direction); `custom.label_image` | list / file | "Read the label" (hot-spots) |
 | Product | `custom.how_to_steps` → `how_to_step` (image, title, text); `custom.how_to_lede` | list / text | How-to step cards |
 | Product | `custom.banner_heading`, `banner_text`, `banner_image`, `banner_link` (product ref), `banner_button_label` | text / file / product | Product banner (image-banner); shows only when `banner_heading` is set |
+| Product | `custom.before_image`, `custom.after_image` | file | Before/after images in feature-compare |
+| Product | `custom.sds_files` | list of files | Several SDS PDFs on one card (Odor Bomb's 4 scents) |
 
 The product and kit templates have one metafield-driven instance of each section, hidden on Overhaul (`except_products`) and on any product without data. Overhaul keeps its block-built sections. Metaobject definitions need Storefronts access on.
 
@@ -255,7 +257,11 @@ Open for Ryan: is the Wix import in launch scope or phase 2, and do the extra pr
 - [x] Metaobject definition `faq` (question, answer; readable by the storefront)
 - [ ] Fill the page hero fields on the 3 audience pages
 - [ ] Upload an SDS PDF to `custom.sds_file` on every chemical product. The current PDFs are linked in the SDS page body
-- [ ] Add FAQ entries (Content → Metaobjects → FAQ)
+- [x] FAQ entries: 24 in the `faq` metaobject (checked 2026-12-15), loaded with the product section content. The copy still needs client approval
+- [x] Product section content loaded for 20 core products (4 bottles on 2026-12-14, 16 more on 2026-12-15, `vivid-admin/load_sections.py`): features, surfaces, how-to steps, FAQs and banners, each traced to the product's own copy. Hot-spots only on the 4 bottles. Super Suds also has before/after images. Skipped for thin copy: Odor Bomb, Air Freshener Wafers. Overhaul keeps its block-built sections. All of it needs client approval
+- [ ] Hot-spot positions: the 4 bottles reuse Overhaul's marker positions (37/12, 58/33, 41/56, 45/79), which don't line up with their labels. Set real x/y per product, or add `custom.label_image`
+- [ ] Seasonal content: the wash mitt, drying towel and Utility Brush banners link to the Holiday Box, and the Holiday Box has its own features and FAQ. Clear them when the release ends
+- [ ] Optional: create product metafield `custom.kit_quantity_map` (JSON, keyed by product handle) when a kit holds 2 or more of an item. It replaces the position-based `custom.kit_quantities`
 - [ ] Shipping and Refund policies (Settings → Policies)
 - [x] Redirects: `/collections/shop-all` and the two old kit collections (they take effect only once those collections are removed). Not added: `stocking-stuffer-mix-match` → `/collections/gifts`, because `gifts` doesn't exist
 - [x] Theme menus, footer and tiles now use the existing collections (2026-12-13): `best-sellers`, `exterior`, `interior`, `wheels-tires-trim`, `microfiber-towels`, `kits-bundles`, plus sub-collections in the mega menus. Gift Finder and "Gifts" still use `/collections/all` price filters, because there is no gifts collection
@@ -297,7 +303,7 @@ Open for Ryan: is the Wix import in launch scope or phase 2, and do the extra pr
   - Product and kit templates gained metafield-driven `how-to-product` and `faq-product` sections. They render `custom.how_to_use` / `custom.faqs` on any non-Overhaul product, and nothing when those are empty. `custom.how_to_use` (rich text) may still need a definition.
   - Safety Data Sheets page (theme `ffe28ca`): once products have `custom.sds_file`, the page body still shows below the cards as "Other safety data sheets", so sheets that fit no single product stay listed. Optional `custom.sds_files` (list of files) gives one card several PDFs (Odor Bomb's 4 scents). After filling the files, trim the page body to the unmatched sheets.
   - gift-feature price, compare-at and saving follow the selected swatch. The section is not on any template right now.
-- Open: kit quantities match `kit_contents` by position.
+- Done (2026-12-15, theme `01d8765`–`38be6d2`): kit quantities match by product handle (`custom.kit_quantity_map`, `snippets/kit-quantity.liquid`); the search heading no longer shows `&quot;`; reviews marked as samples render only in the theme editor; reel titles are escaped in the pause/play labels; surface cards and how-to steps without images show a type panel (mixed rows) or a numbered text list (no images); open hot-spot cards stay clear of the title at 990px and up, so the bottle now sits right of centre on desktop. Browser check at 390 and 1440 on 8 pages: no theme errors, overflow or broken images
 
 **Admin changeset (2026-12-14)**
 - Drafted from a read-only storefront crawl and kept locally, outside the public repo: kits, collections, Shop All, Gifts, product types and card labels, SDS mapping, redirects, plus draft copy (audience pages, FAQs, how-to) awaiting client approval.
