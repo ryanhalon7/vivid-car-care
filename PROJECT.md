@@ -256,7 +256,8 @@ Open for Ryan: is the Wix import in launch scope or phase 2, and do the extra pr
 - [x] Metafield definitions created (2026-12-13). Product: `kit_contents`, `kit_upgrades`, `setup_caption`, `sds_file`, `faqs`, `short_title`, `subtitle`, `card_label`, `size`, `badge`. Page: `hero_heading`, `hero_text`, `hero_image`. Not defined yet because their types are unconfirmed: `highlights`, `amazon_rank`, `tiktok_sold`
 - [x] Metaobject definition `faq` (question, answer; readable by the storefront)
 - [ ] Fill the page hero fields on the 3 audience pages
-- [ ] Upload an SDS PDF to `custom.sds_file` on every chemical product. The current PDFs are linked in the SDS page body
+- [x] SDS PDFs linked (2026-12-15): `custom.sds_file` on the 5 bottles and 5 aerosols; `custom.sds_files` (new list-of-files definition) on Odor Bomb with its 4 scent sheets
+- [ ] Trim the SDS page body to the sheets no product matches (the 10 Concentrate sheets). Needs the client's PDFs for the gallon formulas, Metal Polish and Wipe Out
 - [x] FAQ entries: 24 in the `faq` metaobject (checked 2026-12-15), loaded with the product section content. The copy still needs client approval
 - [x] Product section content loaded for 20 core products (4 bottles on 2026-12-14, 16 more on 2026-12-15, `vivid-admin/load_sections.py`): features, surfaces, how-to steps, FAQs and banners, each traced to the product's own copy. Hot-spots only on the 4 bottles. Super Suds also has before/after images. Skipped for thin copy: Odor Bomb, Air Freshener Wafers. Overhaul keeps its block-built sections. All of it needs client approval
 - [ ] Hot-spot positions: the 4 bottles reuse Overhaul's marker positions (37/12, 58/33, 41/56, 45/79), which don't line up with their labels. Set real x/y per product, or add `custom.label_image`
